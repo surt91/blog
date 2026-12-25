@@ -9,7 +9,7 @@ PINNED_POST = "welcome"
 PLUGINS = [
     "theme_assets",
     "render_math",
-    "tipue_search",
+    "search_index",
     "neighbors",
     "sitemap",
     "i18n_subsites",
@@ -52,7 +52,6 @@ SITE_DESCRIPTION = 'Dinge, die ich für hübsch, praktisch oder interessant halt
 FEATURED_IMAGE = 'https://blog.schawe.me/img/logo.png'
 
 SITEMAP = {
-    'format': 'xml',
     'exclude': [r'404\.html', r'search\.html'],
     'priorities': {
         'articles': 0.5,

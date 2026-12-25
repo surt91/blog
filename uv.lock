@@ -46,6 +46,9 @@ dependencies = [
     { name = "libsass" },
     { name = "markdown" },
     { name = "pelican" },
+    { name = "pelican-i18n-subsites" },
+    { name = "pelican-neighbors" },
+    { name = "pelican-render-math" },
     { name = "pillow" },
     { name = "requests" },
     { name = "rjsmin" },
@@ -58,6 +61,9 @@ requires-dist = [
     { name = "libsass", specifier = ">=0.21.0" },
     { name = "markdown", specifier = ">=3.3.7" },
     { name = "pelican", specifier = ">=4.7.2" },
+    { name = "pelican-i18n-subsites", specifier = ">=1.0.0" },
+    { name = "pelican-neighbors", specifier = ">=1.2.0" },
+    { name = "pelican-render-math", specifier = ">=1.0.5" },
     { name = "pillow", specifier = ">=11.0" },
     { name = "requests", specifier = ">=2.32.0" },
     { name = "rjsmin", specifier = ">=1.2.0" },
@@ -431,6 +437,42 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/c4/8d/da26b77f0d9827d341bdedea357ccb5670717e3a9b4142e3e44c7f34db44/pelican-4.12.0.tar.gz", hash = "sha256:3983b5d2dc84c7bdf967154359077a2b78c0bbd2f7dcc55292133a7779609458", size = 1252907, upload-time = "2026-04-20T15:30:17.322Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/6e/55/4adcce41a45f8f77e69d7e84ea447819dae1a78b4b9762a104599e5ec811/pelican-4.12.0-py3-none-any.whl", hash = "sha256:3697230f56cfcca9e98d3ac9ac26f655bb20cad807f7eacf156601e241f69ad8", size = 1358275, upload-time = "2026-04-20T15:30:15.383Z" },
+]
+
+[[package]]
+name = "pelican-i18n-subsites"
+version = "1.0.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pelican" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/ce/1e/e5b862b9fca0d792ee61ab0af7f0d05471587983141fcf59a03d58dd7bcb/pelican_i18n_subsites-1.0.0.tar.gz", hash = "sha256:fdde5b23b79ceea9b2b640695eceb666e66688ba618a9aa9f99053e546092e93", size = 13550, upload-time = "2025-05-26T19:16:39.346Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b8/2a/67872fc6bf3b89d47128b86ab8218a077c11dc89e08175450db47d435167/pelican_i18n_subsites-1.0.0-py3-none-any.whl", hash = "sha256:443818256caea963c58c95de13c687bc064f84ddd879ce10f13c108b08e4bd0d", size = 11914, upload-time = "2025-05-26T19:16:38.123Z" },
+]
+
+[[package]]
+name = "pelican-neighbors"
+version = "1.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pelican" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/31/e1/d5dfde3080c9ef32984da5001ecdec181d135013edeef2931532d7dcd855/pelican-neighbors-1.2.0.tar.gz", hash = "sha256:1cbeee08f4d2e135452c044924c3f8e5e39ff083dcfb7485e8eeafdab9d2e445", size = 16834, upload-time = "2021-05-04T15:26:19.873Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/8d/ad/f2ad5fa3c1d35681707cf809a4573dda85a67dac007c59ff9371dae87b29/pelican_neighbors-1.2.0-py3-none-any.whl", hash = "sha256:963df1d27dd8b34ac7b85320e63184d3f4e396e4570a3d49f5911246387a35bb", size = 16792, upload-time = "2021-05-04T15:26:20.979Z" },
+]
+
+[[package]]
+name = "pelican-render-math"
+version = "1.0.5"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pelican" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/39/ce/b7ca0f603d78811b944951ad2f83f28ad3018ef1b3653221deef81e068c5/pelican_render_math-1.0.5.tar.gz", hash = "sha256:dfb36fb5cb62f40ee05d747f47207ec15511f8d77635def8c22a00846cca742b", size = 29453, upload-time = "2025-10-22T09:13:58.185Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/51/0e/368abb67e18c4ce965ce88cf96aa67c6cb8be2f8e0b2ed1ec1f306be5dad/pelican_render_math-1.0.5-py3-none-any.whl", hash = "sha256:6383b798aba721ed033a67bbc71c8f555b72c7d35e22a32477c958286f719eca", size = 28788, upload-time = "2025-10-22T09:13:56.792Z" },
 ]
 
 [[package]]

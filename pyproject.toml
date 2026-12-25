@@ -16,4 +16,7 @@ dependencies = [
     "Markdown>=3.3.7",
     "beautifulsoup4>=4.11.1",
     "pillow>=11.0",
+    "pelican-render-math>=1.0.5",
+    "pelican-neighbors>=1.2.0",
+    "pelican-i18n-subsites>=1.0.0",
 ]
