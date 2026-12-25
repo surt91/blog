@@ -20,7 +20,7 @@ Aber fast noch besser gefällt mir das Problem der *längsten aufsteigenden Teil
 *longest increasing subsequence* (LIS): Gegeben eine
 Folge von Zahlen $S_i$, welche Teilfolge ist am längsten unter der Bedingung, dass die Zahlen aufsteigen.
 
-![Eine längste aufsteigende Teilfolge ist in einer Folge markiert](img/lis_example.png){: .invertable}
+![Eine längste aufsteigende Teilfolge ist in einer Folge markiert](/img/lis_example.png){: .invertable}
 
 Dieses Problem ist so einfach, dass es erstmals von Stanisław Ulam als Fingerübung beschrieben wurde und nach meinem
 Eindruck heutzutage als Übung für dynamische Programmierung in Universitäten verwendet wird. Wer weiß

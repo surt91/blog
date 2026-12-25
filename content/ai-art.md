@@ -21,7 +21,7 @@ die Bildbeschreibung so zu formulieren, dass das resultierende Bild möglichst g
 Wenn wir wissen wollen, wie so eine künstliche Intelligenz überhaupt aussieht, können wir Stable Diffusion
 darum bitten uns ein Bild von einer zu malen mit dem Prompt "a painting of an artificial intelligence":
 
-![a painting of an artificial intelligence](img/painting_of_ai.webp)
+![a painting of an artificial intelligence](/img/painting_of_ai.webp)
 
 In der Community findet man häufig Prompts, die mit vielen Adjektiven (wie "intricate" oder "highly detailed")
 oder Künstlernamen (vor allem "Greg Rutkowski") gespickt sind. Für mich persönlich klingt es nach zu viel Arbeit
@@ -35,7 +35,7 @@ Modell mit "four dimensional space whale" füttern, GPT-2 macht daraus den Promp
 "four dimensional space whale, with recursive spiral eyes, concept art, high detail, intimidating, cinematic, Artstation trending, octane render",
 der von Stable Diffusion zu diesem Bild gerendert wird:
 
-![Ein vierdimensionaler Weltraumwal](img/SpaceWhale2.webp)
+![Ein vierdimensionaler Weltraumwal](/img/SpaceWhale2.webp)
 
 Und damit ich auch keine Arbeit damit habe, die Bilder selbst zu generieren, habe ich einen Twitter-Bot
 damit beauftragt täglich ein lovecraft'sches Bild zu tweeten: [@ACthulhuADay](https://twitter.com/ACthulhuADay).

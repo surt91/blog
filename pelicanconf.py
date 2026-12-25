@@ -42,8 +42,12 @@ I18N_SUBSITES = {
     # }
     'en': {
         'SITE_DESCRIPTION': 'Things I consider pretty, practical or interesting.',
+        'FEED_DOMAIN': SITEURL + '/en',
     }
 }
+
+# do not generate (hidden) copies of untranslated articles in the subsites
+I18N_UNTRANSLATED_ARTICLES = 'remove'
 
 MATH_JAX = {
     "auto_insert": False,
@@ -80,6 +84,7 @@ FEATURED_IMAGE = 'https://blog.schawe.me/img/logo.png'
 
 SITEMAP = {
     'format': 'xml',
+    'exclude': [r'404\.html', r'search\.html'],
     'priorities': {
         'articles': 0.5,
         'indexes': 0.5,

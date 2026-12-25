@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://blog.schawe.me/sitemap.xml
+Sitemap: https://blog.schawe.me/en/sitemap.xml
