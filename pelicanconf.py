@@ -1,31 +1,13 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*- #
-from __future__ import unicode_literals
+from themes.purepelican.settings import *
 
 AUTHOR = 'surt91'
 SITENAME = 'möchte&shy;gern&shy;geek'
-# SITESUBTITLE = 'lorem ipsum dolor sit amet'
 SITEURL = 'https://blog.schawe.me'
 
 PINNED_POST = "welcome"
 
-TYPOGRIFY = True
-
-DATE_FORMATS = {
-    'de': '%d.%m.%Y',
-    'en': '%m/%d/%Y',
-}
-
-DEFAULT_METADATA = {
-    'status': 'draft',
-}
-
-THEME = 'themes/purepelican'
-from themes.purepelican.settings import *
-
-PLUGIN_PATHS = ['plugins']
 PLUGINS = [
-    "assets",
+    "theme_assets",
     "render_math",
     "tipue_search",
     "neighbors",
@@ -33,13 +15,11 @@ PLUGINS = [
     "i18n_subsites",
     "doi_details",
     "image_dimensions",
+    "german_quotes",
 ]
 
 DEFAULT_LANG = "de"
 I18N_SUBSITES = {
-    # 'de': {
-    #     'SITE_DESCRIPTION': 'Dinge, die ich für hübsch, praktisch oder interessant halte.',
-    # }
     'en': {
         'SITE_DESCRIPTION': 'Things I consider pretty, practical or interesting.',
         'FEED_DOMAIN': SITEURL + '/en',
@@ -55,31 +35,18 @@ MATH_JAX = {
     "process_summary": False,
 }
 
-JINJA_ENVIRONMENT = {"extensions": ['jinja2.ext.i18n']}
-
-READERS = {"html": None}
-STATIC_PATHS = [
-    'extra/manifest.json',
-    'extra/_headers',
-    'extra/favicon.ico',
-    'extra/icons',
-    'theme/images',
-    'extra/googlee1eadb2ddedaa639.html',
-    'extra/robots.txt',
-    'extra/service-worker.js',
-    'img',
-    'vid',
-    'js',
-]
-
-EXTRA_PATH_METADATA = {
-    'extra/manifest.json': {'path': 'manifest.json'},
-    'extra/_headers': {'path': '_headers'},
-    'extra/favicon.ico': {'path': 'favicon.ico'},
-    'extra/googlee1eadb2ddedaa639.html': {'path': 'googlee1eadb2ddedaa639.html'},
-    'extra/robots.txt': {'path': 'robots.txt'},
-    'extra/service-worker.js': {'path': 'service-worker.js'},
+# files in content/extra, which belong to the root directory
+ROOT_FILES = {
+    'extra/manifest.json': 'manifest.json',
+    'extra/_headers': '_headers',
+    'extra/favicon.ico': 'favicon.ico',
+    'extra/googlee1eadb2ddedaa639.html': 'googlee1eadb2ddedaa639.html',
+    'extra/robots.txt': 'robots.txt',
+    'extra/service-worker.js': 'service-worker.js',
+    'extra/cname': 'CNAME',
 }
+STATIC_PATHS = [*ROOT_FILES, 'extra/icons', 'img', 'vid', 'js']
+EXTRA_PATH_METADATA = {source: {'path': target} for source, target in ROOT_FILES.items()}
 
 SITE_DESCRIPTION = 'Dinge, die ich für hübsch, praktisch oder interessant halte.'
 FEATURED_IMAGE = 'https://blog.schawe.me/img/logo.png'
@@ -99,19 +66,10 @@ SITEMAP = {
     }
 }
 
-PATH = 'content'
-
-# committed cache of the publication data, update with DOI_REFRESH=1 make html
+# committed cache of the publication data, update with make refresh-doi
 DOI_CACHE = 'doi_cache.json'
 
 TIMEZONE = 'Europe/Berlin'
-
-# Feed generation is usually not desired when developing
-FEED_ALL_ATOM = None
-CATEGORY_FEED_ATOM = None
-TRANSLATION_FEED_ATOM = None
-AUTHOR_FEED_ATOM = None
-AUTHOR_FEED_RSS = None
 
 # Social widget
 # (linktext, link, [font awesome symbol])
@@ -123,7 +81,6 @@ SOCIAL = (
 )
 
 DEFAULT_PAGINATION = 3
-LOAD_CONTENT_CACHE = False
 
-# Uncomment following line if you want document-relative URLs when developing
+# document-relative URLs when developing
 RELATIVE_URLS = True

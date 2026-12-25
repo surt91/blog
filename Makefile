@@ -1,72 +1,25 @@
-PY?=python3
-PELICAN?=pelican
-PELICANOPTS=
+PORT ?= 8000
 
-BASEDIR=$(CURDIR)
-INPUTDIR=$(BASEDIR)/content
-OUTPUTDIR=$(BASEDIR)/output
-CONFFILE=$(BASEDIR)/pelicanconf.py
-PUBLISHCONF=$(BASEDIR)/publishconf.py
-
-DEBUG ?= 0
-ifeq ($(DEBUG), 1)
-	PELICANOPTS += -D
-endif
-
-RELATIVE ?= 0
-ifeq ($(RELATIVE), 1)
-	PELICANOPTS += --relative-urls
-endif
+.PHONY: help html publish devserver refresh-doi clean
 
 help:
-	@echo 'Makefile for a pelican Web site                                           '
-	@echo '                                                                          '
-	@echo 'Usage:                                                                    '
-	@echo '   make html                           (re)generate the web site          '
-	@echo '   make clean                          remove the generated files         '
-	@echo '   make devserver [PORT=8000]          start/restart develop_server.sh    '
-	@echo '   make stopserver                     stop local server                  '
-	@echo '   make regenerate                     regenerate files upon modification '
-	@echo '   DOI_REFRESH=1 make html             update the cached publication data   '
-	@echo '   make publish                        generate using production settings '
-	@echo '                                                                          '
-	@echo 'Set the DEBUG variable to 1 to enable debugging, e.g. make DEBUG=1 html   '
-	@echo 'Set the RELATIVE variable to 1 to enable relative urls                    '
-	@echo '                                                                          '
+	@echo 'make html                   generate the site for local usage'
+	@echo 'make publish                generate the site with production settings'
+	@echo 'make devserver [PORT=8000]  serve the site and regenerate it after changes'
+	@echo 'make refresh-doi            update the cached publication data'
+	@echo 'make clean                  remove the generated files'
 
-assets:
-	python themes/purepelican/build_assets.py $(OUTPUTDIR)
+html:
+	python -m pelican -s pelicanconf.py
 
-html: assets
-	$(PELICAN) $(INPUTDIR) -o $(OUTPUTDIR) -s $(CONFFILE) $(PELICANOPTS)
-
-publish: assets
-	$(PELICAN) $(INPUTDIR) -o $(OUTPUTDIR) -s $(PUBLISHCONF) $(PELICANOPTS)
-
-	echo "blog.schawe.me" > output/CNAME
-
-	# replace the quotation marks in the German files. I have no Idea how to do this properly via typogrify.
-	( \
-		cd output ; \
-		find -name "*.html" -not -path "./en/*" -exec sed -i 's/“/„/g;s/”/“/g' {} + \
-	)
-
-clean:
-	[ ! -d $(OUTPUTDIR) ] || rm -rf $(OUTPUTDIR)
-
-regenerate: assets
-	$(PELICAN) -r $(INPUTDIR) -o $(OUTPUTDIR) -s $(CONFFILE) $(PELICANOPTS)
+publish:
+	python -m pelican -s publishconf.py
 
 devserver:
-ifdef PORT
-	$(BASEDIR)/develop_server.sh restart $(PORT)
-else
-	$(BASEDIR)/develop_server.sh restart
-endif
+	python -m pelican -s pelicanconf.py --autoreload --listen --port $(PORT)
 
-stopserver:
-	$(BASEDIR)/develop_server.sh stop
-	@echo 'Stopped Pelican and SimpleHTTPServer processes running in background.'
+refresh-doi:
+	DOI_REFRESH=1 python -m pelican -s pelicanconf.py
 
-
-.PHONY: assets html help clean regenerate publish ssh_upload rsync_upload dropbox_upload ftp_upload s3_upload cf_upload github
+clean:
+	rm -rf output

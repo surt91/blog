@@ -91,6 +91,6 @@ Einstieg; Tonfall bleibt erhalten.
 ## Schritt 5 — Abschluss
 - Nenne dem User Dateipfad und Slug.
 - Erinnere an `Status: draft` → `published` und biete eine lokale Vorschau an
-  (siehe `develop_server.sh` / `Makefile` im Repo).
+  (siehe `Makefile` im Repo).
 - Erfinde keine Fakten, Links oder Repos. Platzhalter (z. B. Bildpfade,
   GitHub-URLs) klar als solche markieren und beim User nachfragen.

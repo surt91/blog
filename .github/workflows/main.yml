@@ -22,19 +22,8 @@ jobs:
         with:
           enable-cache: true
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
-      - name: Install dependencies
-        run: uv sync
-
-      - name: Install ImageMagick
-        run: sudo apt-get update && sudo apt-get install -y imagemagick
-
       - name: build static sites
-        run: DEBUG=1 uv run make publish
+        run: uv run --locked make publish
 
       - name: GitHub Pages action
         if: github.ref == 'refs/heads/master' && github.actor != 'dependabot[bot]'
