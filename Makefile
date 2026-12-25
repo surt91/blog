@@ -13,7 +13,7 @@ html:
 	python -m pelican -s pelicanconf.py
 
 publish:
-	python -m pelican -s publishconf.py
+	python -m pelican -s publishconf.py --fatal errors
 
 devserver:
 	python -m pelican -s pelicanconf.py --autoreload --listen --port $(PORT)

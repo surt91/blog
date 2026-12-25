@@ -1,0 +1,26 @@
+# One pull request per month instead of one per package
+version: 2
+updates:
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      python:
+        patterns: ["*"]
+      python-security:
+        applies-to: security-updates
+        patterns: ["*"]
+    ignore:
+      # Pelican 4.12 requires pygments<2.20, a newer pygments would
+      # downgrade Pelican. Remove this once Pelican lifts the limit.
+      - dependency-name: pygments
+        versions: [">=2.20"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
