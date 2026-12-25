@@ -27,33 +27,21 @@ help:
 	@echo '   make devserver [PORT=8000]          start/restart develop_server.sh    '
 	@echo '   make stopserver                     stop local server                  '
 	@echo '   make regenerate                     regenerate files upon modification '
+	@echo '   DOI_REFRESH=1 make html             update the cached publication data   '
 	@echo '   make publish                        generate using production settings '
 	@echo '                                                                          '
 	@echo 'Set the DEBUG variable to 1 to enable debugging, e.g. make DEBUG=1 html   '
 	@echo 'Set the RELATIVE variable to 1 to enable relative urls                    '
 	@echo '                                                                          '
 
-html:
-	# the following line avoids an issue of the assest and i18n_subsites plugins
-	mkdir -p output/theme/
-	cp -r themes/purepelican/static/* output/theme/
-	(cd output/theme/; python -c "import sass; sass.compile(dirname=('sass', 'css'), output_style='compressed')")
-	# remove as soon as fixed
+assets:
+	python themes/purepelican/build_assets.py $(OUTPUTDIR)
 
+html: assets
 	$(PELICAN) $(INPUTDIR) -o $(OUTPUTDIR) -s $(CONFFILE) $(PELICANOPTS)
-	# pelican's own theme-static copy re-adds static/sass/ to the output, drop it again so the SCSS sources aren't published
-	rm -rf output/theme/sass/
 
-publish:
-	# the following line avoids an issue of the assest and i18n_subsites plugins
-	mkdir -p output/theme/
-	cp -r themes/purepelican/static/* output/theme/
-	(cd output/theme/; python -c "import sass; sass.compile(dirname=('sass', 'css'), output_style='compressed')")
-	# remove as soon as fixed
-
+publish: assets
 	$(PELICAN) $(INPUTDIR) -o $(OUTPUTDIR) -s $(PUBLISHCONF) $(PELICANOPTS)
-	# pelican's own theme-static copy re-adds static/sass/ to the output, drop it again so the SCSS sources aren't published
-	rm -rf output/theme/sass/
 
 	echo "blog.schawe.me" > output/CNAME
 
@@ -66,7 +54,7 @@ publish:
 clean:
 	[ ! -d $(OUTPUTDIR) ] || rm -rf $(OUTPUTDIR)
 
-regenerate:
+regenerate: assets
 	$(PELICAN) -r $(INPUTDIR) -o $(OUTPUTDIR) -s $(CONFFILE) $(PELICANOPTS)
 
 devserver:
@@ -81,4 +69,4 @@ stopserver:
 	@echo 'Stopped Pelican and SimpleHTTPServer processes running in background.'
 
 
-.PHONY: html help clean regenerate publish ssh_upload rsync_upload dropbox_upload ftp_upload s3_upload cf_upload github
+.PHONY: assets html help clean regenerate publish ssh_upload rsync_upload dropbox_upload ftp_upload s3_upload cf_upload github

@@ -62,9 +62,7 @@ function shut_down(){
 function build_theme(){
   # mirrors the Makefile's html/publish targets so the dev server doesn't
   # crash on an empty output/ dir and doesn't serve stale/missing CSS
-  mkdir -p $OUTPUTDIR/theme/
-  cp -r $BASEDIR/themes/purepelican/static/* $OUTPUTDIR/theme/
-  (cd $OUTPUTDIR/theme/; python -c "import sass; sass.compile(dirname=('sass', 'css'), output_style='compressed')")
+  $PY $BASEDIR/themes/purepelican/build_assets.py $OUTPUTDIR
 }
 
 function start_up(){

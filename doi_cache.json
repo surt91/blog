@@ -1,0 +1,127 @@
+{
+ "doi:10.1103/PhysRevE.101.062109": {
+  "DOI": "10.1103/physreve.101.062109",
+  "article-number": "062109",
+  "author": [
+   {
+    "family": "Krabbe",
+    "given": "Phil"
+   },
+   {
+    "family": "Schawe",
+    "given": "Hendrik"
+   },
+   {
+    "family": "Hartmann",
+    "given": "Alexander K."
+   }
+  ],
+  "container-title": "Physical Review E",
+  "is-referenced-by-count": 6,
+  "published": {
+   "date-parts": [
+    [
+     2020,
+     6,
+     2
+    ]
+   ]
+  },
+  "published-online": {
+   "date-parts": [
+    [
+     2020,
+     6,
+     2
+    ]
+   ]
+  },
+  "title": "Number of longest increasing subsequences",
+  "volume": "101"
+ },
+ "doi:10.1103/PhysRevE.96.062101": {
+  "DOI": "10.1103/physreve.96.062101",
+  "article-number": "062101",
+  "author": [
+   {
+    "family": "Schawe",
+    "given": "Hendrik"
+   },
+   {
+    "family": "Hartmann",
+    "given": "Alexander K."
+   },
+   {
+    "family": "Majumdar",
+    "given": "Satya N."
+   }
+  ],
+  "container-title": "Physical Review E",
+  "is-referenced-by-count": 13,
+  "published": {
+   "date-parts": [
+    [
+     2017,
+     12,
+     1
+    ]
+   ]
+  },
+  "published-online": {
+   "date-parts": [
+    [
+     2017,
+     12,
+     1
+    ]
+   ]
+  },
+  "title": "Convex hulls of random walks in higher dimensions: A large-deviation study",
+  "volume": "96"
+ },
+ "doi:10.1209/0295-5075/113/30004": {
+  "DOI": "10.1209/0295-5075/113/30004",
+  "article-number": "113_30004",
+  "author": [
+   {
+    "family": "Schawe",
+    "given": "Hendrik"
+   },
+   {
+    "family": "Hartmann",
+    "given": "Alexander K"
+   }
+  ],
+  "container-title": "Europhysics Letters",
+  "is-referenced-by-count": 13,
+  "published": {
+   "date-parts": [
+    [
+     2016,
+     2,
+     1
+    ]
+   ]
+  },
+  "published-online": {
+   "date-parts": [
+    [
+     2016,
+     2,
+     25
+    ]
+   ]
+  },
+  "published-print": {
+   "date-parts": [
+    [
+     2016,
+     2,
+     1
+    ]
+   ]
+  },
+  "title": "Phase transitions of Traveling Salesperson problems solved with linear programming and cutting planes",
+  "volume": "113"
+ }
+}

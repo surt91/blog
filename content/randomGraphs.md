@@ -47,7 +47,7 @@ diesen Graph. Die Größe der Knoten wird hier von der
 [Betweenness Centrality](https://en.wikipedia.org/wiki/Betweenness_centrality)
 bestimmt.
 
-![Graph](/img/barabasi.png)
+![Graph](/img/barabasi.webp)
 
 Die `@synonym` Decorators ermöglichen die zweite Funktion des Bots, denn
 er tweetet nicht nur einmal am Tag einen zufälligen Graphen, sondern reagiert

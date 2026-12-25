@@ -50,7 +50,9 @@ I18N_SUBSITES = {
 I18N_UNTRANSLATED_ARTICLES = 'remove'
 
 MATH_JAX = {
+    # the theme loads MathJax on pages with math
     "auto_insert": False,
+    "process_summary": False,
 }
 
 JINJA_ENVIRONMENT = {"extensions": ['jinja2.ext.i18n']}
@@ -98,6 +100,9 @@ SITEMAP = {
 }
 
 PATH = 'content'
+
+# committed cache of the publication data, update with DOI_REFRESH=1 make html
+DOI_CACHE = 'doi_cache.json'
 
 TIMEZONE = 'Europe/Berlin'
 

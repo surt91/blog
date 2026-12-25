@@ -299,7 +299,7 @@ f_4(z) &=\begin{pmatrix}
 
 Als Ergebnis erhält man diesen Farn.
 
-[![Bernsley-Farn](/img/fern.png)](/img/fern.png)
+[![Bernsley-Farn](/img/fern.webp)](/img/fern.webp)
 
 
 #### Fractal Flame
