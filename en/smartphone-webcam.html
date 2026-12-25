@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>smartphone webcam · möchte­gern­geek</title>
+    <meta name="description" content="To use the camera of a smartphone for a video conference on a computer, first an app is needed, which provides the image of the camera as a http stream, for example IP Webcam. For Linux we can use v4l2loopback and ffmpeg to use the stream as a virtual webcam …">
+
+    <meta name="author" content="surt91">
+    <meta name="copyright" content="surt91">
+
+    <meta name="theme-color" content="#3d4f5d">
+
+    <link rel="manifest" href="/manifest.json">
+
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+
+<!-- Add to home screen for Safari on iOS-->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="möchtegerngeek">
+<link rel="apple-touch-icon" href="/extra/icons/icon-152x152.png">
+
+<!-- Add to home screen for Windows-->
+<meta name="msapplication-TileImage" content="/extra/icons/icon-152x152.png">
+<meta name="msapplication-TileColor" content="#b0cadb">
+    <meta property="og:site_name" content="möchte­gern­geek">
+
+    <meta name="keywords" content="Snip">
+
+        <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary">
+
+    <meta name="twitter:title" content="smartphone webcam">
+    <meta name="twitter:description" content="To use the camera of a smartphone for a video conference on a computer, first an app is needed, which provides the image of the camera as a http stream, for example IP Webcam. For Linux we can use v4l2loopback and ffmpeg to use the stream as a virtual webcam …">
+    <meta property="og:title" content="smartphone webcam">
+    <meta property="og:description" content="To use the camera of a smartphone for a video conference on a computer, first an app is needed, which provides the image of the camera as a http stream, for example IP Webcam. For Linux we can use v4l2loopback and ffmpeg to use the stream as a virtual webcam …">
+
+    <meta property="og:url" content="https://blog.schawe.me/en/smartphone-webcam.html">
+
+    <meta property="article:author" content="surt91">
+        <meta property="article:published_time" content="2020-04-04T10:59:00+02:00">
+
+            <meta property="og:image" content="https://blog.schawe.me/img/logo.png">
+            <meta name="twitter:image" content="https://blog.schawe.me/img/logo.png">
+
+
+        <link rel="alternate" hreflang="de" href="https://blog.schawe.me/smartphone-webcam.html">
+        <link rel="alternate" hreflang="en" href="https://blog.schawe.me/en/smartphone-webcam.html">
+        <link rel="alternate" hreflang="x-default" href="https://blog.schawe.me/smartphone-webcam.html">
+
+        <link rel="stylesheet" type="text/css" href="/theme/css/main.css">
+        <link rel="stylesheet" type="text/css" href="/theme/css/blog.css">
+
+
+        <!-- Preload the other fonts early -->
+        <link rel="prefetch" href="/theme/woff2/Merriweather-12ptRegular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/FiraSans-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/FiraSans-Bold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/Merriweather-12ptItalic.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/firacode-regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/firacode-bold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+
+
+        <link href="https://blog.schawe.me/en/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="möchte­gern­geek - Full Atom Feed">
+
+</head>
+<body>
+
+<div id="layout" class="pure-g">
+    <div class="sidebar pure-u-1 pure-u-lg-1-4">
+        <div class="header">
+            <h1 class="brand-title"><a href="https://blog.schawe.me/en">möchte&shy;gern&shy;geek</a></h1>
+
+
+            <nav class="nav">
+                <ul class="nav-list container">
+                    <li class="nav-item">                    <a class="pure-button language-button" data-lang="de" hreflang="de" href="https://blog.schawe.me/smartphone-webcam.html"><i class="fas fa-globe"></i> de</a>
+</li>
+                    <li class="nav-item">
+                        <a class="pure-button" href="https://blog.schawe.me/en/categories.html">Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="pure-button" href="https://blog.schawe.me/en/tags.html">Tags</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="pure-button" href="https://blog.schawe.me/en/archives.html">Archive</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="container">
+                        <a href="https://hendrik.schawe.me" title="Ich" class="sidebar-social-links" target="_blank" rel="noopener">
+                            <i class="fas fa-user sidebar-social-links"></i>
+                        </a>
+                        <a href="https://github.com/surt91" title="GitHub" class="sidebar-social-links" target="_blank" rel="noopener">
+                            <i class="fab fa-github sidebar-social-links"></i>
+                        </a>
+                        <a href="mailto:hendrik.schawe+blog@gmail.com" title="Email" class="sidebar-social-links" target="_blank" rel="noopener">
+                            <i class="fas fa-envelope sidebar-social-links"></i>
+                        </a>
+                        <a href="https://twitter.com/surt91" title="Twitter" class="sidebar-social-links" target="_blank" rel="noopener">
+                            <i class="fab fa-twitter sidebar-social-links"></i>
+                        </a>
+            </div>
+
+            <div class="container">
+                <form class="pure-form" action="https://blog.schawe.me/en/search.html">
+                    <fieldset>
+                        <input type="text" class="search-query" placeholder="Search" name="q" id="search-input" aria-label="Search">
+                    </fieldset>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="content pure-u-1 pure-u-lg-3-4">
+        <article class="post">
+        <header>
+            <h2 class="post-title">
+                <a href="https://blog.schawe.me/en/smartphone-webcam.html"> smartphone&nbsp;webcam  </a>
+            </h2>
+
+            <div class="post-meta">
+
+                <address class="post-author">by <a href="https://blog.schawe.me/en/author/surt91.html">surt91</a></address>
+
+                <time class="post-time" datetime="2020-04-04T10:59:00+02:00">04/04/2020</time>
+
+                <span class="languages-in-article">
+        <span class="language">
+            <a href="https://blog.schawe.me/en/../smartphone-webcam.html"><i class="fas fa-globe"></i> de</a>
+        </span>
+</span>
+
+
+                <span class="category category-snip">
+                    <a href="https://blog.schawe.me/en/categories.html#snip-ref">Snip</a>
+                </span>
+
+
+            </div>
+        </header>
+
+        <div class="post-content">
+            <p>To use the camera of a smartphone for a video conference on a computer, first
+an app is needed, which provides the image of the camera as&nbsp;a <code>http</code> stream,
+for example <a href="https://play.google.com/store/apps/details?id=com.pas.webcam&amp;hl=en"><span class="caps">IP</span> Webcam</a>.</p>
+<p>For Linux we can&nbsp;use <code>v4l2loopback</code> and <code>ffmpeg</code> to use the stream as a virtual
+webcam (here for the case that the smartphone has the <span class="caps">IP</span> <code>192.168.1.127</code>):</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>modprobe<span class="w"> </span>v4l2loopback
+ffmpeg<span class="w"> </span>-i<span class="w"> </span>http://192.168.1.127:8080/video<span class="w"> </span>-map<span class="w"> </span><span class="m">0</span>:v<span class="w"> </span>-vcodec<span class="w"> </span>rawvideo<span class="w"> </span>-vf<span class="w"> </span><span class="nv">format</span><span class="o">=</span>yuv420p<span class="w"> </span>-fflags<span class="w"> </span>nobuffer<span class="w"> </span>-flags<span class="w"> </span>low_delay<span class="w"> </span>-fflags<span class="w"> </span>discardcorrupt<span class="w"> </span>-f<span class="w"> </span>v4l2<span class="w"> </span>/dev/video2
+</code></pre></div>
+
+<p>Additionally, one can use any&nbsp;filter <code>ffmpeg</code> offers, for example&nbsp;a <code>colorkey</code>
+or <code>chromakey</code>, to use any&nbsp;image <code>background.jpg</code> as a virtual background.
+Here for the case that a white sheet is used as a &#8220;green&nbsp;screen&#8221;:</p>
+<div class="highlight"><pre><span></span><code>ffmpeg<span class="w"> </span>-i<span class="w"> </span>images/background.jpg<span class="w"> </span>-i<span class="w"> </span>http://192.168.1.127:8080/video<span class="w"> </span>-vcodec<span class="w"> </span>rawvideo<span class="w"> </span>-fflags<span class="w"> </span>nobuffer<span class="w"> </span>-flags<span class="w"> </span>low_delay<span class="w"> </span>-fflags<span class="w"> </span>discardcorrupt<span class="w"> </span>-filter_complex<span class="w"> </span><span class="s2">&quot;[1:v]colorkey=0xbbbbbb:0.3:0.2[foregroud];[0:v][foregroud]overlay[composite];[composite]format=yuv420p[out]&quot;</span><span class="w"> </span>-map<span class="w"> </span><span class="s2">&quot;[out]:v&quot;</span><span class="w"> </span>-f<span class="w"> </span>v4l2<span class="w"> </span>/dev/video2
+</code></pre></div>
+
+<p>Similarly, one can use the microphone of the smartphone as audio input for the
+computer. Here&nbsp;using <code>pulseaudio</code> and <code>gstreamer</code>:</p>
+<div class="highlight"><pre><span></span><code>pactl<span class="w"> </span>load-module<span class="w"> </span>module-null-sink<span class="w"> </span><span class="nv">sink_name</span><span class="o">=</span><span class="s2">&quot;ipwebcam&quot;</span>
+pactl<span class="w"> </span>set-default-source<span class="w"> </span><span class="s2">&quot;ipwebcam.monitor&quot;</span>
+gst-launch-1.0<span class="w"> </span>souphttpsrc<span class="w"> </span><span class="nv">location</span><span class="o">=</span><span class="s2">&quot;http://192.168.1.127:8080/audio.wav&quot;</span><span class="w"> </span>is-live<span class="o">=</span><span class="nb">true</span><span class="w"> </span>!<span class="w"> </span>audio/x-raw,format<span class="o">=</span>S16LE,layout<span class="o">=</span>interleaved,rate<span class="o">=</span><span class="m">44100</span>,channels<span class="o">=</span><span class="m">1</span><span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>pulsesink<span class="w"> </span><span class="nv">device</span><span class="o">=</span><span class="s2">&quot;ipwebcam&quot;</span>
+</code></pre></div>
+        </div>
+    </article>
+
+
+    <footer class="article-end">
+        
+
+
+
+
+        <nav class="article-neighbors" aria-label="More Articles">
+            <a class="neighbor-newer" rel="next" href="https://blog.schawe.me/en/compress-pdf.html">
+                <span class="neighbor-label">&larr;&nbsp;Newer</span>
+                <span class="neighbor-title">compress-pdf</span>
+            </a>
+            <a class="neighbor-older" rel="prev" href="https://blog.schawe.me/en/paper-tsp-pt.html">
+                <span class="neighbor-label">Older&nbsp;&rarr;</span>
+                <span class="neighbor-title">Phase Transitions of Traveling Salesperson Problems solved with Linear Programming and Cutting&nbsp;Planes</span>
+            </a>
+        </nav>
+    </footer>
+    </div>
+
+    <div id="last-update">
+        <time datetime="2026-12-25 09:03:33">09:03:33 25.12.2026</time>
+    </div>
+</div>
+
+    <script src="/theme/js/cthulhu.min.js" async></script>
+    <script src="/theme/js/unregister_service_worker.js" async></script>
+
+</body>
+</html>

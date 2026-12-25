@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Perfect Dependencies · möchte­gern­geek</title>
+    <meta name="description" content="Man hat ein großes C++ Projekt, ändert einen Header, führt make aus und ein seltsamer Fehler tritt im Programm auf. Das liegt natürlich daran, dass make nicht alle Quelldateien neu kompiliert hat, die den Header einbinden. Woher sollte make das auch wissen? Alle Header per Hand in der Makefile einzutragen …">
+
+    <meta name="author" content="surt91">
+    <meta name="copyright" content="surt91">
+
+    <meta name="theme-color" content="#3d4f5d">
+
+    <link rel="manifest" href="/manifest.json">
+
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+
+<!-- Add to home screen for Safari on iOS-->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="möchtegerngeek">
+<link rel="apple-touch-icon" href="/extra/icons/icon-152x152.png">
+
+<!-- Add to home screen for Windows-->
+<meta name="msapplication-TileImage" content="/extra/icons/icon-152x152.png">
+<meta name="msapplication-TileColor" content="#b0cadb">
+    <meta property="og:site_name" content="möchte­gern­geek">
+
+    <meta name="keywords" content="make, C++, Code">
+
+        <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary">
+
+    <meta name="twitter:title" content="Perfect Dependencies">
+    <meta name="twitter:description" content="Man hat ein großes C++ Projekt, ändert einen Header, führt make aus und ein seltsamer Fehler tritt im Programm auf. Das liegt natürlich daran, dass make nicht alle Quelldateien neu kompiliert hat, die den Header einbinden. Woher sollte make das auch wissen? Alle Header per Hand in der Makefile einzutragen …">
+    <meta property="og:title" content="Perfect Dependencies">
+    <meta property="og:description" content="Man hat ein großes C++ Projekt, ändert einen Header, führt make aus und ein seltsamer Fehler tritt im Programm auf. Das liegt natürlich daran, dass make nicht alle Quelldateien neu kompiliert hat, die den Header einbinden. Woher sollte make das auch wissen? Alle Header per Hand in der Makefile einzutragen …">
+
+    <meta property="og:url" content="https://blog.schawe.me/perfect-dependencies.html">
+
+    <meta property="article:author" content="surt91">
+        <meta property="article:published_time" content="2016-09-17T20:27:00+02:00">
+
+            <meta property="og:image" content="https://blog.schawe.me/img/logo.png">
+            <meta name="twitter:image" content="https://blog.schawe.me/img/logo.png">
+
+
+
+        <link rel="stylesheet" type="text/css" href="/theme/css/main.css">
+        <link rel="stylesheet" type="text/css" href="/theme/css/blog.css">
+
+
+        <!-- Preload the other fonts early -->
+        <link rel="prefetch" href="/theme/woff2/Merriweather-12ptRegular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/FiraSans-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/FiraSans-Bold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/Merriweather-12ptItalic.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/firacode-regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/firacode-bold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+
+
+        <link href="https://blog.schawe.me/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="möchte­gern­geek - Full Atom Feed">
+
+</head>
+<body>
+
+<div id="layout" class="pure-g">
+    <div class="sidebar pure-u-1 pure-u-lg-1-4">
+        <div class="header">
+            <h1 class="brand-title"><a href="https://blog.schawe.me">möchte&shy;gern&shy;geek</a></h1>
+
+
+            <nav class="nav">
+                <ul class="nav-list container">
+                    <li class="nav-item">                    <a class="pure-button language-button" data-lang="en" hreflang="en" href="https://blog.schawe.me/en/"><i class="fas fa-globe"></i> en</a>
+</li>
+                    <li class="nav-item">
+                        <a class="pure-button" href="https://blog.schawe.me/categories.html">Kategorien</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="pure-button" href="https://blog.schawe.me/tags.html">Tags</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="pure-button" href="https://blog.schawe.me/archives.html">Archiv</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="container">
+                        <a href="https://hendrik.schawe.me" title="Ich" class="sidebar-social-links" target="_blank" rel="noopener">
+                            <i class="fas fa-user sidebar-social-links"></i>
+                        </a>
+                        <a href="https://github.com/surt91" title="GitHub" class="sidebar-social-links" target="_blank" rel="noopener">
+                            <i class="fab fa-github sidebar-social-links"></i>
+                        </a>
+                        <a href="mailto:hendrik.schawe+blog@gmail.com" title="Email" class="sidebar-social-links" target="_blank" rel="noopener">
+                            <i class="fas fa-envelope sidebar-social-links"></i>
+                        </a>
+                        <a href="https://twitter.com/surt91" title="Twitter" class="sidebar-social-links" target="_blank" rel="noopener">
+                            <i class="fab fa-twitter sidebar-social-links"></i>
+                        </a>
+            </div>
+
+            <div class="container">
+                <form class="pure-form" action="https://blog.schawe.me/search.html">
+                    <fieldset>
+                        <input type="text" class="search-query" placeholder="Suche" name="q" id="search-input" aria-label="Suche">
+                    </fieldset>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="content pure-u-1 pure-u-lg-3-4">
+        <article class="post">
+        <header>
+            <h2 class="post-title">
+                <a href="https://blog.schawe.me/perfect-dependencies.html"> Perfect&nbsp;Dependencies  </a>
+            </h2>
+
+            <div class="post-meta">
+
+                <address class="post-author">von <a href="https://blog.schawe.me/author/surt91.html">surt91</a></address>
+
+                <time class="post-time" datetime="2016-09-17T20:27:00+02:00">17.09.2016</time>
+
+                
+
+                <span class="category category-code">
+                    <a href="https://blog.schawe.me/categories.html#code-ref">Code</a>
+                </span>
+
+                <span class="tags-in-article">
+                        <span class="tag">
+                            <a href="https://blog.schawe.me/tags.html#c-ref">C++</a>
+                        </span>
+                        <span class="tag">
+                            <a href="https://blog.schawe.me/tags.html#make-ref">make</a>
+                        </span>
+                </span>
+
+            </div>
+        </header>
+
+        <div class="post-content">
+            <p>Man hat ein großes C++ Projekt, ändert einen Header,&nbsp;führt <code>make</code> aus und
+ein seltsamer Fehler tritt im Programm auf. Das liegt natürlich daran,&nbsp;dass
+<code>make</code> nicht alle Quelldateien neu kompiliert hat, die den Header einbinden.
+Woher&nbsp;sollte <code>make</code> das auch wissen? Alle Header per Hand in&nbsp;der <code>Makefile</code>
+einzutragen und zu pflegen, ist Wahnsinn und wird den Programmierer in denselben&nbsp;treiben.</p>
+<p><code>make</code> ist ein sehr allgemein gehaltenes Programm, wie ich in einem <a href="https://blog.schawe.me/make.html">vorherigen Eintrag</a>
+gezeigt habe. Sich um Eigenheiten von C oder C++ zu kümmern fällt also nicht
+in den Aufgabenbereich&nbsp;von <code>make</code>. Aber glücklicherweise gibt es ein Programm,
+dessen Hauptaufgabe es ist, sich mit den Eigenheiten von C bzw. C++ auszukennen:
+den Compiler.
+Tatsächlich bietet (zumindest <span class="caps">GCC</span>) die Option eine C oder C++ Datei zu parsen
+und alle inkludierten Header&nbsp;auszugeben.</p>
+<div class="highlight"><pre><span></span><code>g++<span class="w"> </span>-MM<span class="w"> </span>myCode.cpp
+</code></pre></div>
+
+<p>Das ausnutzend, bietet die <a href="https://www.gnu.org/software/make/manual/">offizielle Dokumentation</a>&nbsp;von <code>GNU make</code> folgende Rule, um je eine&nbsp;&#8220;dependency&#8221; <code>Makefile</code>
+pro <code>.c</code> Datei zu erzeugen und automatisch&nbsp;einzubinden.</p>
+<div class="highlight"><pre><span></span><code><span class="nf">%.d</span><span class="o">:</span><span class="w"> </span>%.<span class="n">c</span>
+<span class="w">    </span>@set<span class="w"> </span>-e<span class="p">;</span><span class="w"> </span>rm<span class="w"> </span>-f<span class="w"> </span><span class="nv">$@</span><span class="p">;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="k">$(</span>CC<span class="k">)</span><span class="w"> </span>-M<span class="w"> </span><span class="k">$(</span>CPPFLAGS<span class="k">)</span><span class="w"> </span>$&lt;<span class="w"> </span>&gt;<span class="w"> </span><span class="nv">$@</span>.<span class="nv">$$$$</span><span class="p">;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>sed<span class="w"> </span>’s,<span class="se">\(</span><span class="nv">$*</span><span class="se">\)\.</span>o<span class="o">[</span><span class="w"> </span>:<span class="o">]</span>*,<span class="se">\1</span>.o<span class="w"> </span><span class="nv">$@</span><span class="w"> </span>:<span class="w"> </span>,g’<span class="w"> </span>&lt;<span class="w"> </span><span class="nv">$@</span>.<span class="nv">$$$$</span><span class="w"> </span>&gt;<span class="w"> </span><span class="nv">$@</span><span class="p">;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>rm<span class="w"> </span>-f<span class="w"> </span><span class="nv">$@</span>.<span class="nv">$$$$</span>
+
+<span class="cp">include $(sources:.c=.d)</span>
+</code></pre></div>
+
+<p>Falls&nbsp;man <code>.o</code> Dateien in&nbsp;ein <code>obj/</code> Verzeichnis speichert, muss man die
+Regex anpassen. In meinen Projekten leistet mir diese Rule gute&nbsp;Dienste.</p>
+<p>Alternativ könnte man natürlich auf ein anderes Buildsystem statt handgepflegter
+Makefiles&nbsp;umsteigen.</p>
+        </div>
+    </article>
+
+
+    <footer class="article-end">
+        
+
+
+    <section class="related-articles">
+        <h2>Verwandte Beiträge</h2>
+        <ul class="list-posts">
+            <li>
+                <time datetime="2016-11-02T15:41:00+01:00">02.11.2016</time>
+                <a href="https://blog.schawe.me/make.html">make</a>
+            </li>
+            <li>
+                <time datetime="2022-10-03T15:18:00+02:00">03.10.2022</time>
+                <a href="https://blog.schawe.me/analog-digital-analoges-thermometer.html">Analog-Digital-Analoges&nbsp;Thermometer</a>
+            </li>
+            <li>
+                <time datetime="2017-12-10T15:57:00+01:00">10.12.2017</time>
+                <a href="https://blog.schawe.me/pebble-rules.html">Pebble&nbsp;Rules</a>
+            </li>
+        </ul>
+    </section>
+
+
+        <nav class="article-neighbors" aria-label="Weitere Beiträge">
+            <a class="neighbor-newer" rel="next" href="https://blog.schawe.me/optipng.html">
+                <span class="neighbor-label">&larr;&nbsp;Neuer</span>
+                <span class="neighbor-title">optipng</span>
+            </a>
+            <a class="neighbor-older" rel="prev" href="https://blog.schawe.me/png2mp4.html">
+                <span class="neighbor-label">Älter&nbsp;&rarr;</span>
+                <span class="neighbor-title">png2mp4</span>
+            </a>
+        </nav>
+    </footer>
+    </div>
+
+    <div id="last-update">
+        <time datetime="2026-12-25 09:03:33">09:03:33 25.12.2026</time>
+    </div>
+</div>
+
+    <script src="/theme/js/cthulhu.min.js" async></script>
+    <script src="/theme/js/unregister_service_worker.js" async></script>
+
+</body>
+</html>

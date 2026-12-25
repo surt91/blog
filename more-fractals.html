@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Noch mehr Fraktale · möchte­gern­geek</title>
+    <meta name="description" content="Seit meinem ersten Eintrag über meinen Fraktal-tweetenden Bot @AFractalADay, habe ich selbigen noch um ein paar Fraktale erweitert, die ich hier kurz festhalten möchte. Der ganze Code ist auf Github. Chaotic Maps Eine Quadratic Map ist eine Rekursionsgleichung mit einem quadratischen Term, also beispielsweise $$x_{i+1} = a_0 x^2 …">
+
+    <meta name="author" content="surt91">
+    <meta name="copyright" content="surt91">
+
+    <meta name="theme-color" content="#3d4f5d">
+
+    <link rel="manifest" href="/manifest.json">
+
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+
+<!-- Add to home screen for Safari on iOS-->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="möchtegerngeek">
+<link rel="apple-touch-icon" href="/extra/icons/icon-152x152.png">
+
+<!-- Add to home screen for Windows-->
+<meta name="msapplication-TileImage" content="/extra/icons/icon-152x152.png">
+<meta name="msapplication-TileColor" content="#b0cadb">
+    <meta property="og:site_name" content="möchte­gern­geek">
+
+    <meta name="keywords" content="Physik, Bild, Rust, Formel, Chaos, GitHub, Twitter-Bot, Code">
+
+        <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <meta name="twitter:title" content="Noch mehr Fraktale">
+    <meta name="twitter:description" content="Seit meinem ersten Eintrag über meinen Fraktal-tweetenden Bot @AFractalADay, habe ich selbigen noch um ein paar Fraktale erweitert, die ich hier kurz festhalten möchte. Der ganze Code ist auf Github. Chaotic Maps Eine Quadratic Map ist eine Rekursionsgleichung mit einem quadratischen Term, also beispielsweise $$x_{i+1} = a_0 x^2 …">
+    <meta property="og:title" content="Noch mehr Fraktale">
+    <meta property="og:description" content="Seit meinem ersten Eintrag über meinen Fraktal-tweetenden Bot @AFractalADay, habe ich selbigen noch um ein paar Fraktale erweitert, die ich hier kurz festhalten möchte. Der ganze Code ist auf Github. Chaotic Maps Eine Quadratic Map ist eine Rekursionsgleichung mit einem quadratischen Term, also beispielsweise $$x_{i+1} = a_0 x^2 …">
+
+    <meta property="og:url" content="https://blog.schawe.me/more-fractals.html">
+
+    <meta property="article:author" content="surt91">
+        <meta property="article:published_time" content="2021-06-07T20:45:00+02:00">
+
+        <meta property="og:image" content="https://blog.schawe.me/img/ising1200.webp">
+        <meta name="twitter:image" content="https://blog.schawe.me/img/ising1200.webp">
+
+
+
+        <link rel="stylesheet" type="text/css" href="/theme/css/main.css">
+        <link rel="stylesheet" type="text/css" href="/theme/css/blog.css">
+
+        <script src="/theme/js/mathjax-config.js" async></script>
+
+        <!-- Preload the other fonts early -->
+        <link rel="prefetch" href="/theme/woff2/Merriweather-12ptRegular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/FiraSans-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/FiraSans-Bold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/Merriweather-12ptItalic.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/firacode-regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/firacode-bold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+
+
+        <link href="https://blog.schawe.me/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="möchte­gern­geek - Full Atom Feed">
+
+</head>
+<body>
+
+<div id="layout" class="pure-g">
+    <div class="sidebar pure-u-1 pure-u-lg-1-4">
+        <div class="header">
+            <h1 class="brand-title"><a href="https://blog.schawe.me">möchte&shy;gern&shy;geek</a></h1>
+
+
+            <nav class="nav">
+                <ul class="nav-list container">
+                    <li class="nav-item">                    <a class="pure-button language-button" data-lang="en" hreflang="en" href="https://blog.schawe.me/en/"><i class="fas fa-globe"></i> en</a>
+</li>
+                    <li class="nav-item">
+                        <a class="pure-button" href="https://blog.schawe.me/categories.html">Kategorien</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="pure-button" href="https://blog.schawe.me/tags.html">Tags</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="pure-button" href="https://blog.schawe.me/archives.html">Archiv</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="container">
+                        <a href="https://hendrik.schawe.me" title="Ich" class="sidebar-social-links" target="_blank" rel="noopener">
+                            <i class="fas fa-user sidebar-social-links"></i>
+                        </a>
+                        <a href="https://github.com/surt91" title="GitHub" class="sidebar-social-links" target="_blank" rel="noopener">
+                            <i class="fab fa-github sidebar-social-links"></i>
+                        </a>
+                        <a href="mailto:hendrik.schawe+blog@gmail.com" title="Email" class="sidebar-social-links" target="_blank" rel="noopener">
+                            <i class="fas fa-envelope sidebar-social-links"></i>
+                        </a>
+                        <a href="https://twitter.com/surt91" title="Twitter" class="sidebar-social-links" target="_blank" rel="noopener">
+                            <i class="fab fa-twitter sidebar-social-links"></i>
+                        </a>
+            </div>
+
+            <div class="container">
+                <form class="pure-form" action="https://blog.schawe.me/search.html">
+                    <fieldset>
+                        <input type="text" class="search-query" placeholder="Suche" name="q" id="search-input" aria-label="Suche">
+                    </fieldset>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="content pure-u-1 pure-u-lg-3-4">
+        <article class="post">
+        <header>
+            <h2 class="post-title">
+                <a href="https://blog.schawe.me/more-fractals.html"> Noch mehr&nbsp;Fraktale  </a>
+            </h2>
+
+            <div class="post-meta">
+
+                <address class="post-author">von <a href="https://blog.schawe.me/author/surt91.html">surt91</a></address>
+
+                <time class="post-time" datetime="2021-06-07T20:45:00+02:00">07.06.2021</time>
+
+                
+
+                <span class="category category-code">
+                    <a href="https://blog.schawe.me/categories.html#code-ref">Code</a>
+                </span>
+
+                <span class="tags-in-article">
+                        <span class="tag">
+                            <a href="https://blog.schawe.me/tags.html#bild-ref">Bild</a>
+                        </span>
+                        <span class="tag">
+                            <a href="https://blog.schawe.me/tags.html#chaos-ref">Chaos</a>
+                        </span>
+                        <span class="tag">
+                            <a href="https://blog.schawe.me/tags.html#formel-ref">Formel</a>
+                        </span>
+                        <span class="tag">
+                            <a href="https://blog.schawe.me/tags.html#github-ref">GitHub</a>
+                        </span>
+                        <span class="tag">
+                            <a href="https://blog.schawe.me/tags.html#physik-ref">Physik</a>
+                        </span>
+                        <span class="tag">
+                            <a href="https://blog.schawe.me/tags.html#rust-ref">Rust</a>
+                        </span>
+                        <span class="tag">
+                            <a href="https://blog.schawe.me/tags.html#twitter-bot-ref">Twitter-Bot</a>
+                        </span>
+                </span>
+
+            </div>
+        </header>
+
+        <div class="post-content">
+            <p>Seit meinem <a href="https://blog.schawe.me/randomFractals.html">ersten Eintrag</a> über meinen
+Fraktal-tweetenden Bot <a href="https://twitter.com/AFractalADay">@AFractalADay</a>,
+habe ich selbigen noch um ein paar Fraktale erweitert, die ich hier kurz
+festhalten möchte. Der ganze Code ist <a href="https://github.com/surt91/AFractalADay">auf Github</a>.</p>
+<h3>Chaotic&nbsp;Maps</h3>
+<p>Eine <em>Quadratic Map</em> ist eine Rekursionsgleichung mit einem quadratischen
+Term, also&nbsp;beispielsweise
+</p>
+<div class="math">$$x_{i+1} = a_0 x^2 + a_1 x + a_2.$$</div>
+<p>
+Das berühmteste Mitglied dieser Familie ist die <a href="https://de.wikipedia.org/wiki/Logistische_Gleichung"><em>Logistic-Map</em></a>&nbsp;mit <span class="math">\(a_0=1, a_1=r, a_2=0\)</span>, die chaotisches Verhalten&nbsp;für <span class="math">\(3.56995 &lt; r &lt; 4\)</span> zeigt.
+Aber leider ist sie nur eindimensional und ihr Attraktor deshalb nicht besonders&nbsp;hübsch.</p>
+<p>Um visuell ansprechende Fraktale daraus zu erzeugen, brauchen wir also ein System aus
+zwei Rekursionsgleichungen, die wir&nbsp;als <span class="math">\(x\)</span>-&nbsp;und <span class="math">\(y\)</span>-Koordinaten betrachten&nbsp;können:</p>
+<div class="math">\begin{align*}
+x_{i+1} &amp;= a_{0} + a_{1} x + a_{2} x^2 + a_{3} x y + a_{4} y + a_{5} y^2\\
+y_{i+1} &amp;= a_{6} + a_{7} x + a_{8} x^2 + a_{9} x y + a_{10} y + a_{11} y^2.
+\end{align*}</div>
+<p>Jetzt haben wir 12 freie Parameter, die einen riesigen Parameterraum aufspannen,
+in dem <a href="http://sprott.physics.wisc.edu/pubs/paper203.htm">etwa 1.6%</a> aller Möglichkeiten
+chaotisches Verhalten mit einem seltsamen Attraktor&nbsp;zeigen.</p>
+<p><a href="/img/quadraticMap.png"><img alt="Quadratic Map" height="675" src="/img/quadraticMap1200.webp" width="1200"/></a></p>
+<h3>Chaotische&nbsp;Differentialgleichungssysteme</h3>
+<p>Ein echter Klassiker ist das Differentialgleichungssystem, das die Chaostheorie
+begründet hat und nach dem der <em>Schmetterlingseffekt</em> benannt
+ist [<a href="https://blog.schawe.me/schmetterlingseffekt.html">1</a>, <a href="https://blog.schawe.me/seltsamer-attraktor.html">2</a>].
+Für bestimmte Paramtersätze verlaufen die Bahnkurven entlang eines <em>seltsamen Attraktors</em>,
+dessen fraktale&nbsp;Dimension <span class="math">\(\approx 2.06\)</span> ist. Da der vollständige Attraktor somit in
+einer zweidimensionalen Projektion <a href="/img/lorenz_full_attractor.png">etwas langweilig</a> aussieht,
+habe ich hier nur eine Trajektorie über kurze Zeit&nbsp;dargestellt.</p>
+<p><a href="/img/lorenzattraktor2.png"><img loading="lazy" alt="Lorenz-Attraktor" height="675" src="/img/lorenzattraktor2_1200.webp" width="1200"/></a></p>
+<p>Und es gibt <a href="https://en.wikipedia.org/wiki/List_of_chaotic_maps">eine ganze Menge</a>
+weitere Differntialgleichungssysteme (und <em>chaotic maps</em>), die chaotische
+Attraktoren aufweisen. Deshalb zeige ich hier noch einen Rössler-Attraktor, der
+eine vereinfachte Version des Lorenz-Systems&nbsp;ist:</p>
+<div class="math">\begin{align*}
+\frac{\mathrm{d}x}{\mathrm{d}t} &amp;= -(y+z)\\
+\frac{\mathrm{d}y}{\mathrm{d}t} &amp;= x + ay\\
+\frac{\mathrm{d}z}{\mathrm{d}t} &amp;= b + xz - cz
+\end{align*}</div>
+<p>Und hier haben wir das Glück, dass auch seine Projektion sehr ansehnlich&nbsp;ist.</p>
+<p><a href="/img/rossler.png"><img loading="lazy" alt="Rössler-Attraktor" height="675" src="/img/rossler1200.webp" width="1200"/></a></p>
+<p>Ich persönlich frage mich, nun wie der Attraktor für das <a href="https://blog.schawe.me/double-pendulum.html">Doppelpendel</a>
+aussieht. Es ist anscheinend kein Fraktal, aber es sieht dennoch ganz interessant&nbsp;aus:</p>
+<p><a href="/img/doublePendulumLong.png"><img loading="lazy" alt="Doppelpendel" height="1000" src="/img/doublePendulumLong1200.webp" width="1000"/></a></p>
+<h3>Ising&nbsp;model</h3>
+<p>Das Ising Modell für Ferromagnetismus wird auch als Drosophila
+der statistischen Physik bezeichnet: Es ist ein einfaches
+Modell, dass einen Phasenübergang aufweist &#8212; Eisen verliert
+seine magnetischen Eigenschaften oberhalb der&nbsp;Curie-Temperatur.</p>
+<p>Es besteht aus magnetischen Momenten, <em>Spins</em>, die gerne in die
+gleiche Richtung zeigen wie ihre Nachbarn, aber durch hohe Temperatur
+gestört werden. Oder etwas formaler: Die innere&nbsp;Energie <span class="math">\(U\)</span> wird durch
+den&nbsp;Hamiltonian <span class="math">\(\mathcal{H} = - \sum_{&lt;ij&gt;} s_i s_j\)</span> bestimmt,&nbsp;wobei
+<span class="math">\(s_i = \pm 1\)</span>, je nachdem ob der Spin <em>up</em> oder <em>down</em> ist und die
+Summe über benachbarte Spins läuft. Das System
+wird immer einen Zustand anstreben, der die freie&nbsp;Energie <span class="math">\(F=U-TS\)</span>
+minimiert. Das kann entweder passieren,&nbsp;indem <span class="math">\(U\)</span> möglichst klein
+ist oder die&nbsp;Entropie <span class="math">\(S\)</span> möglichst hoch. Bei großen Werten der&nbsp;Temperatur <span class="math">\(T\)</span> bekommt der Entropie-Term ein höheres Gewicht, sodass
+Zustände mit hoher Entropie, also zufälligen Spinausrichtungen,
+bevorzugt sind, bei niedrigen Temperaturen werden Konfigurationen
+mit niedriger innerer Energie bevorzugt, also solche in denen alle Spins
+in die selbe Richtung zeigen. Die Temperatur, bei der sich beide
+Terme die Waage halten, nennt man kritische Temperatur. Hier bilden
+sich Regionen von Spins, die in die gleiche Richtung zeigen, auf allen
+Größenskalen. Die fraktale Dimension dieser Regionen ist
+<a href="https://doi.org/10.1103/PhysRevLett.62.1067">187/96</a>,
+was solche kritische Konfigurationen interessant anzusehen macht.
+Ich empfehle auf das folgende Bild zu klicken und etwas&nbsp;hineinzuzoomen.</p>
+<p><a href="/img/ising.png"><img loading="lazy" alt="Kritisches Ising System" height="300" src="/img/ising1200.webp" width="1200"/></a></p>
+        </div>
+    </article>
+
+
+    <footer class="article-end">
+        
+
+
+    <section class="related-articles">
+        <h2>Verwandte Beiträge</h2>
+        <ul class="list-posts">
+            <li>
+                <time datetime="2017-11-29T10:47:00+01:00">29.11.2017</time>
+                <a href="https://blog.schawe.me/randomFractals.html">A Fractal A&nbsp;Day</a>
+            </li>
+            <li>
+                <time datetime="2014-03-19T11:28:00+01:00">19.03.2014</time>
+                <a href="https://blog.schawe.me/dglshow.html">DGLshow</a>
+            </li>
+            <li>
+                <time datetime="2014-03-19T11:27:00+01:00">19.03.2014</time>
+                <a href="https://blog.schawe.me/double-pendulum.html">Doppelpendel</a>
+            </li>
+        </ul>
+    </section>
+
+
+        <nav class="article-neighbors" aria-label="Weitere Beiträge">
+            <a class="neighbor-newer" rel="next" href="https://blog.schawe.me/fira.html">
+                <span class="neighbor-label">&larr;&nbsp;Neuer</span>
+                <span class="neighbor-title">Fira&nbsp;Code</span>
+            </a>
+            <a class="neighbor-older" rel="prev" href="https://blog.schawe.me/welcome.html">
+                <span class="neighbor-label">Älter&nbsp;&rarr;</span>
+                <span class="neighbor-title">Willkommen auf meinem&nbsp;Blog!</span>
+            </a>
+        </nav>
+    </footer>
+    </div>
+
+    <div id="last-update">
+        <time datetime="2026-12-25 09:03:33">09:03:33 25.12.2026</time>
+    </div>
+</div>
+
+    <script src="/theme/js/cthulhu.min.js" async></script>
+    <script src="/theme/js/unregister_service_worker.js" async></script>
+
+</body>
+</html>

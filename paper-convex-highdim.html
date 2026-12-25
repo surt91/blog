@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Convex hulls of random walks in higher dimensions: A large deviation study · möchte­gern­geek</title>
+    <meta name="description" content="Die Frage wie groß das Revier eines Tieres ist, ist in konkreten Fällen für Biologen interessant und dank GPS-Sendern kann man es heutzutage sogar empirisch untersuchen. Aus der Punktwolke der besuchten Orte kann man eine Fläche abschätzen — im einfachsten Fall indem man die konvexe Hülle um alle besuchten Orte …">
+
+    <meta name="author" content="surt91">
+    <meta name="copyright" content="surt91">
+
+    <meta name="theme-color" content="#3d4f5d">
+
+    <link rel="manifest" href="/manifest.json">
+
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+
+<!-- Add to home screen for Safari on iOS-->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="möchtegerngeek">
+<link rel="apple-touch-icon" href="/extra/icons/icon-152x152.png">
+
+<!-- Add to home screen for Windows-->
+<meta name="msapplication-TileImage" content="/extra/icons/icon-152x152.png">
+<meta name="msapplication-TileColor" content="#b0cadb">
+    <meta property="og:site_name" content="möchte­gern­geek">
+
+    <meta name="keywords" content="Veröffentlichung, Physik, Bild, Phys">
+
+        <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <meta name="twitter:title" content="Convex hulls of random walks in higher dimensions: A large deviation study">
+    <meta name="twitter:description" content="Die Frage wie groß das Revier eines Tieres ist, ist in konkreten Fällen für Biologen interessant und dank GPS-Sendern kann man es heutzutage sogar empirisch untersuchen. Aus der Punktwolke der besuchten Orte kann man eine Fläche abschätzen — im einfachsten Fall indem man die konvexe Hülle um alle besuchten Orte …">
+    <meta property="og:title" content="Convex hulls of random walks in higher dimensions: A large deviation study">
+    <meta property="og:description" content="Die Frage wie groß das Revier eines Tieres ist, ist in konkreten Fällen für Biologen interessant und dank GPS-Sendern kann man es heutzutage sogar empirisch untersuchen. Aus der Punktwolke der besuchten Orte kann man eine Fläche abschätzen — im einfachsten Fall indem man die konvexe Hülle um alle besuchten Orte …">
+
+    <meta property="og:url" content="https://blog.schawe.me/paper-convex-highdim.html">
+
+    <meta property="article:author" content="surt91">
+        <meta property="article:published_time" content="2022-05-28T16:08:00+02:00">
+
+        <meta property="og:image" content="https://blog.schawe.me/img/ch_hull.png">
+        <meta name="twitter:image" content="https://blog.schawe.me/img/ch_hull.png">
+
+
+
+        <link rel="stylesheet" type="text/css" href="/theme/css/main.css">
+        <link rel="stylesheet" type="text/css" href="/theme/css/blog.css">
+
+        <script src="/theme/js/mathjax-config.js" async></script>
+
+        <!-- Preload the other fonts early -->
+        <link rel="prefetch" href="/theme/woff2/Merriweather-12ptRegular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/FiraSans-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/FiraSans-Bold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/Merriweather-12ptItalic.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/firacode-regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/firacode-bold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+
+
+        <link href="https://blog.schawe.me/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="möchte­gern­geek - Full Atom Feed">
+
+</head>
+<body>
+
+<div id="layout" class="pure-g">
+    <div class="sidebar pure-u-1 pure-u-lg-1-4">
+        <div class="header">
+            <h1 class="brand-title"><a href="https://blog.schawe.me">möchte&shy;gern&shy;geek</a></h1>
+
+
+            <nav class="nav">
+                <ul class="nav-list container">
+                    <li class="nav-item">                    <a class="pure-button language-button" data-lang="en" hreflang="en" href="https://blog.schawe.me/en/"><i class="fas fa-globe"></i> en</a>
+</li>
+                    <li class="nav-item">
+                        <a class="pure-button" href="https://blog.schawe.me/categories.html">Kategorien</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="pure-button" href="https://blog.schawe.me/tags.html">Tags</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="pure-button" href="https://blog.schawe.me/archives.html">Archiv</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="container">
+                        <a href="https://hendrik.schawe.me" title="Ich" class="sidebar-social-links" target="_blank" rel="noopener">
+                            <i class="fas fa-user sidebar-social-links"></i>
+                        </a>
+                        <a href="https://github.com/surt91" title="GitHub" class="sidebar-social-links" target="_blank" rel="noopener">
+                            <i class="fab fa-github sidebar-social-links"></i>
+                        </a>
+                        <a href="mailto:hendrik.schawe+blog@gmail.com" title="Email" class="sidebar-social-links" target="_blank" rel="noopener">
+                            <i class="fas fa-envelope sidebar-social-links"></i>
+                        </a>
+                        <a href="https://twitter.com/surt91" title="Twitter" class="sidebar-social-links" target="_blank" rel="noopener">
+                            <i class="fab fa-twitter sidebar-social-links"></i>
+                        </a>
+            </div>
+
+            <div class="container">
+                <form class="pure-form" action="https://blog.schawe.me/search.html">
+                    <fieldset>
+                        <input type="text" class="search-query" placeholder="Suche" name="q" id="search-input" aria-label="Suche">
+                    </fieldset>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="content pure-u-1 pure-u-lg-3-4">
+        <article class="post">
+        <header>
+            <h2 class="post-title">
+                <a href="https://blog.schawe.me/paper-convex-highdim.html"> Convex hulls of random walks in higher dimensions: A large deviation&nbsp;study  </a>
+            </h2>
+
+            <div class="post-meta">
+                <div>
+                    <span class="doi-details">
+                        Hendrik Schawe, Alexander K. Hartmann, Satya N. Majumdar,
+                        Physical Review E <b>96</b>, 062101 (2017)
+                    </span>
+                </div>
+
+                <address class="post-author">von <a href="https://blog.schawe.me/author/surt91.html">surt91</a></address>
+
+                <time class="post-time" datetime="2022-05-28T16:08:00+02:00">28.05.2022</time>
+
+                
+
+                <span class="category category-phys">
+                    <a href="https://blog.schawe.me/categories.html#phys-ref">Phys</a>
+                </span>
+
+                <span class="tags-in-article">
+                        <span class="tag">
+                            <a href="https://blog.schawe.me/tags.html#bild-ref">Bild</a>
+                        </span>
+                        <span class="tag">
+                            <a href="https://blog.schawe.me/tags.html#physik-ref">Physik</a>
+                        </span>
+                        <span class="tag">
+                            <a href="https://blog.schawe.me/tags.html#veroffentlichung-ref">Veröffentlichung</a>
+                        </span>
+                </span>
+
+                    <span class="doi"><a href="https://dx.doi.org/10.1103/PhysRevE.96.062101">doi:10.1103/PhysRevE.96.062101</a></span>
+            </div>
+        </header>
+
+        <div class="post-content">
+            <p>Die Frage wie groß das Revier eines Tieres ist, ist in konkreten Fällen für Biologen
+interessant und dank <span class="caps">GPS</span>-Sendern kann man es heutzutage sogar empirisch untersuchen. Aus der
+Punktwolke der besuchten Orte kann man eine Fläche abschätzen &#8212; im einfachsten Fall
+indem man die konvexe Hülle um alle besuchten Orte&nbsp;zeichnet.</p>
+<p>Als Physiker sind mir echte Tiere zu kompliziert, sodass ich stattdessen annehme,
+dass sie punktförmig sind und ihre Bewegung ein <em>Random Walk</em> in einer isotropen
+Umgebung ist. Also springen meine idealisierten Tiere unabhängig von ihren bisherigen
+Handlungen zu ihrem nächsten Aufenthaltsort &#8212; der Abstand vom aktuellen Punkt ist dabei
+in jeder Dimension unabhängig und&nbsp;normalverteilt.</p>
+<p><em>In jeder Dimension?</em> Ja, genau! Wir wollen schließlich auch das Revierverhalten von
+vierdimensionalen Space Whales&nbsp;untersuchen.</p>
+<p><img alt="Ein vierdimensionaler Weltraumwal, oder was Stable Diffusion sich darunter vorstellt" height="512" src="/img/SpaceWhale.webp" width="512"/></p>
+<p>Spaß beiseite, in dieser Veröffentlichung geht es natürlich eher um fundamentale
+Eigenschaften von Random Walks &#8212; einer der einfachsten und deshalb am besten
+untersuchten Markow-Prozesse. Und zwar im Hinblick auf Large Deviations,
+die extrem unwahrscheinlichen Ereignisse, die weit jenseits der Möglichkeiten
+von konventionellen Sampling-Methoden liegen. Details hierzu sind am besten
+direkt im <a href="https://academic.schawe.me/pdf/2017_convex_highdim_PRE.pdf">Artikel</a> oder mit einer
+Menge Hintergrundinformationen und ausführlicher als für ein Blog angemessen
+in dem entsprechenden Kapitel und Anhang meiner <a href="https://academic.schawe.me/pdf/dissertation.pdf">Dissertation</a>
+nachzulesen. Insbesondere ist dort auch beschrieben wie die geometrischen
+Unterprobleme effizient gelöst werden können, auf die wir im Verlauf dieses
+Blogposts stoßen&nbsp;werden.</p>
+<p>Das Problem eine konvexe Hülle zu finden ist einerseits einfach zu begreifen,
+schön geometrisch und sehr gut untersucht. Dadurch sind überraschend viele
+Algorithmen bekannt, die unterschiedliche Vor- und Nachteile&nbsp;haben.</p>
+<p>Im Folgenden möchte ich deshalb ein paar Methoden vorstellen, wie man effizient
+die konvexe Hülle einer Punktmenge bestimmen kann, und dies mit animierten gifs von
+Punkten und Strichen visualisieren. Der Code zur Erstellung der Visualisierungen
+ist übrigens in Rust geschrieben und auf <a href="https://github.com/surt91/convex_hulls">GitHub</a> zu&nbsp;finden.</p>
+<h2>Andrew&#8217;s Monotone&nbsp;Chain</h2>
+<p>In zwei Dimensionen kann man ausnutzen, dass die konvexe Hülle ein Polygon ist, das
+man durch die Reihenfolge der Eckpunkte definieren kann. Die grundlegende Idee ist
+also die Punkte im Uhrzeigersinn zu sortieren, in dieser Reihenfolge, mit dem
+Punkt ganz links startend, alle zu einem Polygon hinzuzufügen und dabei darauf
+zu achten, dass die drei neusten Punkte des Polygons ein negativ orientiertes Dreieck
+bilden, also dass sie im &#8220;Uhrzeigersinn drehen&#8221;. Wenn das nicht der Fall ist,
+wird der mittlere Punkt&nbsp;entfernt.</p>
+<p><img loading="lazy" alt="Sechs Schritte von Andrew's Monotone Chain -- oder Graham Scan" class="invertable" height="1170" src="/img/ch_andrew_steps.webp" width="3440"/></p>
+<p>Dies ist übrigens die ursprüngliche Variante, der <em>Graham Scan</em>. Andrew verbesserte
+diesen Algorithmus dadurch, dass nicht im Uhrzeigersinn sortiert werden muss, sondern
+man lexikographisch nach horizontaler Koordinate (bei Gleichstand entscheidet die
+vertikale Koordinate) sortiert. Dann bildet dieser Algorithmus die obere Hälfte der Hülle
+und wenn man ihn rückwärts auf die sortierten Punkte anwendet, die untere&nbsp;Hälfte.</p>
+<p><img loading="lazy" alt="Andrew's Monotone Chain" class="invertable" height="800" src="/img/ch_andrew.gif" width="800"/></p>
+<p>Die Komplexität&nbsp;für <span class="math">\(n\)</span> Punkte ist&nbsp;somit <span class="math">\(\mathcal{O}(n \ln n)\)</span> limitiert durch das&nbsp;Sortieren.</p>
+<h2>Jarvis March: Gift&nbsp;Wrapping</h2>
+<p>Ein Geschenk einzupacken ist ein relativ intuitiver Prozess: Wir bewegen das Papier
+so lange herunter, bis wir auf einen Punkt des Geschenkes treffen, wo es hängen bleibt
+Dann wickeln wir weiter, bis wir auf den nächsten Punkt stoßen. Dabei streben wir an die
+konvexe Hülle zu finden, denn sie ist das Optimum möglichst wenig Papier zu verbrauchen
+während wir die Punktwolke einhüllen, die wir verschenken wollen. Und offenbar klappt das
+auch in drei&nbsp;Dimensionen!</p>
+<p>In einem Computer ist es allerdings einfacher das Geschenkpapier von innen aus der Punktwolke
+heraus nach außen zu falten. Für jede Facette testen wir also jeden&nbsp;der <span class="math">\(n\)</span> Punkte in der
+Punktwolke darauf, ob er links von unserem Stück Geschenkpapier liegt. Wenn ja, falten wir das
+Papier weiter. Sobald wir&nbsp;alle <span class="math">\(n\)</span> Punkte ausprobiert haben, wissen wir, dass das Geschenkpapier
+an der richtigen Stelle liegt, sodass anfangen können die nächste Facette mit dem Geschenkpapier
+zu bilden indem wir von innen alle Punkte&nbsp;durchtesten.</p>
+<p><img loading="lazy" alt="Jarvis March: Gift Wrapping" class="invertable" height="800" src="/img/ch_jarvis.gif" width="800"/></p>
+<p>Interessanterweise müssen wir also für jeden&nbsp;der <span class="math">\(h\)</span> Punkte, die zur Hülle&nbsp;gehören <span class="math">\(\mathcal{O}(n)\)</span> Punkte
+prüfen, sodass die Komplexität abhängig ist vom&nbsp;Ergebnis: <span class="math">\(\mathcal{O}(n h)\)</span></p>
+<h2>Chan&#8217;s&nbsp;Algorithm</h2>
+<p>Wir haben also&nbsp;einen <span class="math">\(\mathcal{O}(n \ln n)\)</span> und&nbsp;einen <span class="math">\(\mathcal{O}(n h)\)</span> Algorithmus kennen gelernt,
+aber können wir noch besser werden?&nbsp;Ja! <span class="math">\(\mathcal{O}(n \ln h)\)</span> ist die theoretische untere Komplexitätsgrenze
+für 2D konvexe Hüllen. Beispielsweise Chans Algorithmus erreicht diese Komplexität mit einem trickreichen
+zweistufigen&nbsp;Prozess.</p>
+<p>Zuerst teilt man die Punktwolke in zufällige Untermengen mit jeweils&nbsp;etwa <span class="math">\(m\)</span> Punkten ein. Für jede berechnet
+man die konvexe Hülle, bspw. mit Andrews Algorithmus. Dann benutzt man Jarvis March, um die Hülle zu konstruieren,
+dabei muss man allerdings nicht mehr alle Punkte durchprobieren, sondern nur noch die Tangenten, die in der Animation
+mit grünen Strichen gekennzeichnet sind. Die Tangenten kann man für jede&nbsp;der <span class="math">\(k = \lceil \frac{n}{m} \rceil\)</span> Sub-Hüllen
+effizient&nbsp;in <span class="math">\(\mathcal{O}(m)\)</span> bestimmen. Dazu benutzt man einem Algorithmus, der an eine Binärsuche erinnert.
+Zusammen hat dies also eine Komplexität&nbsp;von <span class="math">\(\mathcal{O}((n+kh) \ln m)\)</span>.</p>
+<p>Aber ich&nbsp;hatte <span class="math">\(\mathcal{O}(n \ln h)\)</span> versprochen. Nun, um das zu erreichen, müssen wir einfach&nbsp;nur <span class="math">\(m \approx h\)</span> wählen.
+Aber wie kommen wir&nbsp;an <span class="math">\(h\)</span> bevor wir die Hülle berechnet haben? Der Trick ist, mit einem&nbsp;niedrigen <span class="math">\(m\)</span> zu starten,
+dann&nbsp;nur <span class="math">\(m\)</span> Schritte des Jarvis-Teils des Algorithmus durchzuführen und wenn die Hülle dann noch nicht fertig&nbsp;ist
+<span class="math">\(m\)</span> zu erhöhen und es wieder von vorne zu beginnen. Damit dieser iterative Teil des Algorithmus nicht unsere Komplexität
+erhöht,&nbsp;muss <span class="math">\(m\)</span> schnell genug wachsen, was in der Regel durch Quadrieren des alten Werten erreicht&nbsp;wird.</p>
+<p><img loading="lazy" alt="Chan's Algorithm" class="invertable" height="800" src="/img/ch_chan.gif" width="800"/></p>
+<h2>QuickHull</h2>
+<p>Zuletzt möchte ich hier noch QuickHull vorstellen, weil dieser Algorithmus meiner Meinung nach einen sehr hübschen
+rekursiven <em>divide and conquer</em> Ansatz verfolgt &#8212; ein bisschen wie QuickSort.
+In zwei Dimensionen starten wir mit dem Punkt ganz&nbsp;links <span class="math">\(A\)</span> und ganz&nbsp;rechts <span class="math">\(B\)</span>. Dann finden wir den&nbsp;Punkt <span class="math">\(C\)</span> der
+am weitesten entfernt ist von der&nbsp;Strecke <span class="math">\(\overline{AB}\)</span> und links von der Strecke ist. Diesen Schritt wiederholen wir
+rekursiv auf den&nbsp;Strecken <span class="math">\(\overline{AC}\)</span> und <span class="math">\(\overline{CB}\)</span> (und <span class="math">\(\overline{BA}\)</span> für die untere&nbsp;Hälfte.)</p>
+<p><img loading="lazy" alt="QuickHull" class="invertable" height="800" src="/img/ch_quickhull.gif" width="800"/></p>
+<h2>Mehr&nbsp;Dimensionen</h2>
+<p>Aber ich hatte Space Whales versprochen, also können wir uns nicht mit 2D zufrieden geben!
+Tatsächlich müssen wir schon beim Verallgemeinern auf 3D aufpassen. Schließlich konnten
+wir für 2D die konvexe Hülle als Sequenz von Punkten repräsentieren. Für höhere Dimensionen
+müssen wir sie allerdings als Menge von Facetten repräsentieren. Glücklicherweise tauchen
+für noch höhere Dimensionen dann keine weiteren Schwierigkeiten mehr auf &#8212; abgesehen von der
+Grundsätzlichen Schwierigkeit, dass höherdimensionale Gebilde deutlich größere Oberflächen
+haben und somit die konvexe Hülle aus deutlich mehr Facetten besteht, sodass die untere Schranke
+für die Komplexität für&nbsp;Dimension <span class="math">\(d\)</span> durch <span class="math">\(\mathcal{O}(n^{\lfloor d / 2 \rfloor})\)</span> gegeben&nbsp;ist.</p>
+<p>Bevor ich hier QuickHull&nbsp;für <span class="math">\(d=3\)</span> beschreibe, möchte ich darauf hinweisen, dass es die
+<a href="http://www.qhull.org/"><code>qhull</code> Implementierung</a> gibt, die sich bspw. auch um die subtilen numerischen
+Fehler kümmert, die sich bei sehr spitzen Winkeln einschleichen&nbsp;können.</p>
+<p>Grundsätzlich bleibt das Vorgehen gleich: Wir starten mit&nbsp;einem <span class="math">\(d\)</span>-dimensionalen Simplex, also&nbsp;für <span class="math">\(d=3\)</span>
+mit einem Tetraeder, dessen Eckpunkte zur konvexen Hülle gehören. Dann führen wir für jede Facette
+den rekursiven Schritt durch: Finde den Punkt, der am weitesten <em>vor</em> der Facette (also außerhalb des Tetraeders) ist.
+Diesen Punkt nennt man <em>Eye-Point</em>. Denn es reicht jetzt im Gegensatz zum 2D Fall nicht mehr
+einfach neue Facetten aus den Rändern und dem neuen Punkt zu bilden. Stattdessen müssen wir alle
+Facetten, deren Vorderseite (also Außenseite) wir vom Eye-Point aus sehen können entfernen und
+neue Facetten mit dem Horizont und dem <em>Eye-Point</em> bilden. In der Animation unten sind der <em>Eye-Point</em>
+sowie die Facetten, die er sieht, rot dargestellt. Der Horizont ist mit schwarzen Strichen&nbsp;gekennzeichnet.</p>
+<p>Wird dieser Schritt rekursiv auf alle neu hinzugefügten Facetten angewendet, resultiert die
+konvexe Hülle. Und genauso, wenn auch deutlich schwieriger darstellbar, funktioniert es auch
+für alle höheren&nbsp;Dimensionen.</p>
+<p><img loading="lazy" alt="QuickHull" height="1450" src="/img/ch_quickhull3d.gif" width="1450"/></p>
+<p>Eine wichtige Anwendung für 3D konvexe Hüllen ist übrigens die Delaunay-Triangulation einer planaren
+Punktmenge. Die wiederum kann für eine effiziente Berechnung des <a href="https://blog.schawe.me/relative-neighborhood-graph.html">Relative-Neighborhood-Graphs aus
+diesem Post</a> genutzt&nbsp;werden.</p>
+        </div>
+    </article>
+
+
+    <footer class="article-end">
+        
+
+
+    <section class="related-articles">
+        <h2>Verwandte Beiträge</h2>
+        <ul class="list-posts">
+            <li>
+                <time datetime="2020-06-02T11:11:00+02:00">02.06.2020</time>
+                <a href="https://blog.schawe.me/paper-lis2.html">Number of longest increasing&nbsp;subsequences</a>
+            </li>
+            <li>
+                <time datetime="2018-07-31T06:28:00+02:00">31.07.2018</time>
+                <a href="https://blog.schawe.me/paper-tsp-pt.html">Phase Transitions of Traveling Salesperson Problems solved with Linear Programming and Cutting&nbsp;Planes</a>
+            </li>
+            <li>
+                <time datetime="2026-10-12T18:10:00+02:00">12.10.2026</time>
+                <a href="https://blog.schawe.me/sandsim.html">sandsim</a>
+            </li>
+        </ul>
+    </section>
+
+
+        <nav class="article-neighbors" aria-label="Weitere Beiträge">
+            <a class="neighbor-newer" rel="next" href="https://blog.schawe.me/git-subtree.html">
+                <span class="neighbor-label">&larr;&nbsp;Neuer</span>
+                <span class="neighbor-title">git&nbsp;subtree</span>
+            </a>
+            <a class="neighbor-older" rel="prev" href="https://blog.schawe.me/perfect-snake.html">
+                <span class="neighbor-label">Älter&nbsp;&rarr;</span>
+                <span class="neighbor-title">Perfect&nbsp;Snake</span>
+            </a>
+        </nav>
+    </footer>
+    </div>
+
+    <div id="last-update">
+        <time datetime="2026-12-25 09:03:33">09:03:33 25.12.2026</time>
+    </div>
+</div>
+
+    <script src="/theme/js/cthulhu.min.js" async></script>
+    <script src="/theme/js/unregister_service_worker.js" async></script>
+
+</body>
+</html>

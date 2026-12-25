@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Künstliche Kunst · möchte­gern­geek</title>
+    <meta name="description" content="Seit der Vorstellung von DALL-E Anfang 2021 sind Text-zu-Bild-Programme im Bewusstsein der Öffentlichkeit angekommen. DALL-E 2.0 und Midjourney haben immer wieder mit interessanten, verrückten und überraschend gut aussehenden Bildern auf sich aufmerksam gemacht, die aber immer nur in sehr begrenztem Umfang von ausgewählten Usern auf Servern der …">
+
+    <meta name="author" content="surt91">
+    <meta name="copyright" content="surt91">
+
+    <meta name="theme-color" content="#3d4f5d">
+
+    <link rel="manifest" href="/manifest.json">
+
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+
+<!-- Add to home screen for Safari on iOS-->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="möchtegerngeek">
+<link rel="apple-touch-icon" href="/extra/icons/icon-152x152.png">
+
+<!-- Add to home screen for Windows-->
+<meta name="msapplication-TileImage" content="/extra/icons/icon-152x152.png">
+<meta name="msapplication-TileColor" content="#b0cadb">
+    <meta property="og:site_name" content="möchte­gern­geek">
+
+    <meta name="keywords" content="Python, Bild, Neural Networks, GitHub, Twitter-Bot, Code">
+
+        <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <meta name="twitter:title" content="Künstliche Kunst">
+    <meta name="twitter:description" content="Seit der Vorstellung von DALL-E Anfang 2021 sind Text-zu-Bild-Programme im Bewusstsein der Öffentlichkeit angekommen. DALL-E 2.0 und Midjourney haben immer wieder mit interessanten, verrückten und überraschend gut aussehenden Bildern auf sich aufmerksam gemacht, die aber immer nur in sehr begrenztem Umfang von ausgewählten Usern auf Servern der …">
+    <meta property="og:title" content="Künstliche Kunst">
+    <meta property="og:description" content="Seit der Vorstellung von DALL-E Anfang 2021 sind Text-zu-Bild-Programme im Bewusstsein der Öffentlichkeit angekommen. DALL-E 2.0 und Midjourney haben immer wieder mit interessanten, verrückten und überraschend gut aussehenden Bildern auf sich aufmerksam gemacht, die aber immer nur in sehr begrenztem Umfang von ausgewählten Usern auf Servern der …">
+
+    <meta property="og:url" content="https://blog.schawe.me/kunstliche-kunst.html">
+
+    <meta property="article:author" content="surt91">
+        <meta property="article:published_time" content="2022-10-05T18:05:00+02:00">
+
+        <meta property="og:image" content="https://blog.schawe.me/img/SpaceWhale2.webp">
+        <meta name="twitter:image" content="https://blog.schawe.me/img/SpaceWhale2.webp">
+
+
+
+        <link rel="stylesheet" type="text/css" href="/theme/css/main.css">
+        <link rel="stylesheet" type="text/css" href="/theme/css/blog.css">
+
+
+        <!-- Preload the other fonts early -->
+        <link rel="prefetch" href="/theme/woff2/Merriweather-12ptRegular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/FiraSans-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/FiraSans-Bold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/Merriweather-12ptItalic.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/firacode-regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/firacode-bold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+
+
+        <link href="https://blog.schawe.me/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="möchte­gern­geek - Full Atom Feed">
+
+</head>
+<body>
+
+<div id="layout" class="pure-g">
+    <div class="sidebar pure-u-1 pure-u-lg-1-4">
+        <div class="header">
+            <h1 class="brand-title"><a href="https://blog.schawe.me">möchte&shy;gern&shy;geek</a></h1>
+
+
+            <nav class="nav">
+                <ul class="nav-list container">
+                    <li class="nav-item">                    <a class="pure-button language-button" data-lang="en" hreflang="en" href="https://blog.schawe.me/en/"><i class="fas fa-globe"></i> en</a>
+</li>
+                    <li class="nav-item">
+                        <a class="pure-button" href="https://blog.schawe.me/categories.html">Kategorien</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="pure-button" href="https://blog.schawe.me/tags.html">Tags</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="pure-button" href="https://blog.schawe.me/archives.html">Archiv</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="container">
+                        <a href="https://hendrik.schawe.me" title="Ich" class="sidebar-social-links" target="_blank" rel="noopener">
+                            <i class="fas fa-user sidebar-social-links"></i>
+                        </a>
+                        <a href="https://github.com/surt91" title="GitHub" class="sidebar-social-links" target="_blank" rel="noopener">
+                            <i class="fab fa-github sidebar-social-links"></i>
+                        </a>
+                        <a href="mailto:hendrik.schawe+blog@gmail.com" title="Email" class="sidebar-social-links" target="_blank" rel="noopener">
+                            <i class="fas fa-envelope sidebar-social-links"></i>
+                        </a>
+                        <a href="https://twitter.com/surt91" title="Twitter" class="sidebar-social-links" target="_blank" rel="noopener">
+                            <i class="fab fa-twitter sidebar-social-links"></i>
+                        </a>
+            </div>
+
+            <div class="container">
+                <form class="pure-form" action="https://blog.schawe.me/search.html">
+                    <fieldset>
+                        <input type="text" class="search-query" placeholder="Suche" name="q" id="search-input" aria-label="Suche">
+                    </fieldset>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="content pure-u-1 pure-u-lg-3-4">
+        <article class="post">
+        <header>
+            <h2 class="post-title">
+                <a href="https://blog.schawe.me/kunstliche-kunst.html"> Künstliche&nbsp;Kunst  </a>
+            </h2>
+
+            <div class="post-meta">
+
+                <address class="post-author">von <a href="https://blog.schawe.me/author/surt91.html">surt91</a></address>
+
+                <time class="post-time" datetime="2022-10-05T18:05:00+02:00">05.10.2022</time>
+
+                
+
+                <span class="category category-code">
+                    <a href="https://blog.schawe.me/categories.html#code-ref">Code</a>
+                </span>
+
+                <span class="tags-in-article">
+                        <span class="tag">
+                            <a href="https://blog.schawe.me/tags.html#bild-ref">Bild</a>
+                        </span>
+                        <span class="tag">
+                            <a href="https://blog.schawe.me/tags.html#github-ref">GitHub</a>
+                        </span>
+                        <span class="tag">
+                            <a href="https://blog.schawe.me/tags.html#neural-networks-ref">Neural Networks</a>
+                        </span>
+                        <span class="tag">
+                            <a href="https://blog.schawe.me/tags.html#python-ref">Python</a>
+                        </span>
+                        <span class="tag">
+                            <a href="https://blog.schawe.me/tags.html#twitter-bot-ref">Twitter-Bot</a>
+                        </span>
+                </span>
+
+            </div>
+        </header>
+
+        <div class="post-content">
+            <p>Seit der Vorstellung von <a href="https://de.wikipedia.org/wiki/DALL-E"><span class="caps">DALL</span>-E</a> Anfang 2021 sind Text-zu-Bild-Programme
+im Bewusstsein der Öffentlichkeit angekommen. <span class="caps">DALL</span>-E 2.0 und <a href="https://en.wikipedia.org/wiki/Midjourney">Midjourney</a>
+haben immer wieder mit interessanten, verrückten und überraschend gut aussehenden Bildern auf sich aufmerksam
+gemacht, die aber immer nur in sehr begrenztem Umfang von ausgewählten Usern auf Servern der Betreibern
+generiert werden konnten. Aber seit August 2022 gibt es mit <a href="https://en.wikipedia.org/wiki/Stable_Diffusion">Stable Diffusion</a>
+das erste hochwertige Text-zu-Bild-Modell, dessen Neuronales Netzwerk offen ist und von
+jedem (der eine Grafikkarte mit genügend Speicher hat) auf dem eigenen Computer genutzt werden&nbsp;kann!</p>
+<p>Die grundlegende Funktionsweise ist, dass man dem Modell eine Bildbeschreibung, sogenannte <em>Prompts</em>, gibt und das Modell
+versucht ein Bild zu rendern, das möglichst gut zu der Beschreibung passt. Die Kunst liegt nun darin,
+die Bildbeschreibung so zu formulieren, dass das resultierende Bild möglichst gut wird.
+Wenn wir wissen wollen, wie so eine künstliche Intelligenz überhaupt aussieht, können wir Stable Diffusion
+darum bitten uns ein Bild von einer zu malen mit dem Prompt &#8220;a painting of an artificial&nbsp;intelligence&#8221;:</p>
+<p><img alt="a painting of an artificial intelligence" height="512" src="/img/painting_of_ai.webp" width="512"/></p>
+<p>In der Community findet man häufig Prompts, die mit vielen Adjektiven (wie &#8220;intricate&#8221; oder &#8220;highly detailed&#8221;)
+oder Künstlernamen (vor allem &#8220;Greg Rutkowski&#8221;) gespickt sind. Für mich persönlich klingt es nach zu viel Arbeit
+eine solche Liste von Schlüsselworten an eine knappe Bildbeschreibung zu hängen &#8212; ich benutze schließlich
+eine künstliche Intelligenz, die Bilder zeichnet, damit ich wenig Arbeit&nbsp;habe!</p>
+<p>Die offensichtliche Lösung für dieses Problem ist es natürlich ein Sprachmodell zu benutzen, um Prompts zu
+generieren. Glücklicherweise gibt es mit <a href="https://lexica.art">lexica.art</a> eine Datenbank von Prompts, die
+man nutzen kann, um ein <a href="https://en.wikipedia.org/wiki/GPT-2"><span class="caps">GPT</span>-2</a> Modell zu finetunen. So kann man <span class="caps">GPT</span>-2
+Modell mit &#8220;four dimensional space whale&#8221; füttern, <span class="caps">GPT</span>-2 macht daraus den Prompt
+&#8220;four dimensional space whale, with recursive spiral eyes, concept art, high detail, intimidating, cinematic, Artstation trending, octane render&#8221;,
+der von Stable Diffusion zu diesem Bild gerendert&nbsp;wird:</p>
+<p><img loading="lazy" alt="Ein vierdimensionaler Weltraumwal" height="512" src="/img/SpaceWhale2.webp" width="512"/></p>
+<p>Und damit ich auch keine Arbeit damit habe, die Bilder selbst zu generieren, habe ich einen Twitter-Bot
+damit beauftragt täglich ein lovecraft&#8217;sches Bild zu tweeten: <a href="https://twitter.com/ACthulhuADay">@ACthulhuADay</a>.</p>
+<p>Der Glue-Code, der diesen text2prompt2image-Ablauf implementiert (also
+hauptsächlich Modelle von Huggingface herunterlädt) und diesen Bot antreibt, findet
+sich auf <a href="https://github.com/surt91/ACthulhuADay">Github</a>.</p>
+        </div>
+    </article>
+
+
+    <footer class="article-end">
+        
+
+
+    <section class="related-articles">
+        <h2>Verwandte Beiträge</h2>
+        <ul class="list-posts">
+            <li>
+                <time datetime="2022-05-21T11:03:00+02:00">21.05.2022</time>
+                <a href="https://blog.schawe.me/perfect-snake.html">Perfect&nbsp;Snake</a>
+            </li>
+            <li>
+                <time datetime="2017-05-13T17:36:00+02:00">13.05.2017</time>
+                <a href="https://blog.schawe.me/randomGraphs.html">A Graph a&nbsp;Day</a>
+            </li>
+            <li>
+                <time datetime="2026-07-01T18:30:00+02:00">01.07.2026</time>
+                <a href="https://blog.schawe.me/stilubungen.html">Stilübungen</a>
+            </li>
+        </ul>
+    </section>
+
+
+        <nav class="article-neighbors" aria-label="Weitere Beiträge">
+            <a class="neighbor-newer" rel="next" href="https://blog.schawe.me/pirshow.html">
+                <span class="neighbor-label">&larr;&nbsp;Neuer</span>
+                <span class="neighbor-title">pirShow</span>
+            </a>
+            <a class="neighbor-older" rel="prev" href="https://blog.schawe.me/analog-digital-analoges-thermometer.html">
+                <span class="neighbor-label">Älter&nbsp;&rarr;</span>
+                <span class="neighbor-title">Analog-Digital-Analoges&nbsp;Thermometer</span>
+            </a>
+        </nav>
+    </footer>
+    </div>
+
+    <div id="last-update">
+        <time datetime="2026-12-25 09:03:33">09:03:33 25.12.2026</time>
+    </div>
+</div>
+
+    <script src="/theme/js/cthulhu.min.js" async></script>
+    <script src="/theme/js/unregister_service_worker.js" async></script>
+
+</body>
+</html>

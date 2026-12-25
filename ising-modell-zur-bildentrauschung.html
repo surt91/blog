@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ising Modell zur Bildentrauschung · möchte­gern­geek</title>
+    <meta name="description" content="Eines der bekanntesten Modelle der statistischen Physik ist das Ising-Modell. Es besteht aus (klassischen) Spins auf einem Gitter im Wärmebad und soll magnetische Eigenschaften von Festkörpern modellieren. Es zeigt nämlich in 2D und 3D (und 4D … ) einen Phasenübergang zweiter Ordnung von „magnetisch“ zu „nicht magnetisch“, so wie ferromagnetische Materialien, die …">
+
+    <meta name="author" content="surt91">
+    <meta name="copyright" content="surt91">
+
+    <meta name="theme-color" content="#3d4f5d">
+
+    <link rel="manifest" href="/manifest.json">
+
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+
+<!-- Add to home screen for Safari on iOS-->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="möchtegerngeek">
+<link rel="apple-touch-icon" href="/extra/icons/icon-152x152.png">
+
+<!-- Add to home screen for Windows-->
+<meta name="msapplication-TileImage" content="/extra/icons/icon-152x152.png">
+<meta name="msapplication-TileColor" content="#b0cadb">
+    <meta property="og:site_name" content="möchte­gern­geek">
+
+    <meta name="keywords" content="Python, Physik, GitHub, Bild, Code">
+
+        <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary">
+
+    <meta name="twitter:title" content="Ising Modell zur Bildentrauschung">
+    <meta name="twitter:description" content="Eines der bekanntesten Modelle der statistischen Physik ist das Ising-Modell. Es besteht aus (klassischen) Spins auf einem Gitter im Wärmebad und soll magnetische Eigenschaften von Festkörpern modellieren. Es zeigt nämlich in 2D und 3D (und 4D … ) einen Phasenübergang zweiter Ordnung von „magnetisch“ zu „nicht magnetisch“, so wie ferromagnetische Materialien, die …">
+    <meta property="og:title" content="Ising Modell zur Bildentrauschung">
+    <meta property="og:description" content="Eines der bekanntesten Modelle der statistischen Physik ist das Ising-Modell. Es besteht aus (klassischen) Spins auf einem Gitter im Wärmebad und soll magnetische Eigenschaften von Festkörpern modellieren. Es zeigt nämlich in 2D und 3D (und 4D … ) einen Phasenübergang zweiter Ordnung von „magnetisch“ zu „nicht magnetisch“, so wie ferromagnetische Materialien, die …">
+
+    <meta property="og:url" content="https://blog.schawe.me/ising-modell-zur-bildentrauschung.html">
+
+    <meta property="article:author" content="surt91">
+        <meta property="article:published_time" content="2013-12-22T12:37:00+01:00">
+
+            <meta property="og:image" content="https://blog.schawe.me/img/logo.png">
+            <meta name="twitter:image" content="https://blog.schawe.me/img/logo.png">
+
+
+
+        <link rel="stylesheet" type="text/css" href="/theme/css/main.css">
+        <link rel="stylesheet" type="text/css" href="/theme/css/blog.css">
+
+        <script src="/theme/js/mathjax-config.js" async></script>
+
+        <!-- Preload the other fonts early -->
+        <link rel="prefetch" href="/theme/woff2/Merriweather-12ptRegular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/FiraSans-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/FiraSans-Bold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/Merriweather-12ptItalic.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/firacode-regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/firacode-bold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+
+
+        <link href="https://blog.schawe.me/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="möchte­gern­geek - Full Atom Feed">
+
+</head>
+<body>
+
+<div id="layout" class="pure-g">
+    <div class="sidebar pure-u-1 pure-u-lg-1-4">
+        <div class="header">
+            <h1 class="brand-title"><a href="https://blog.schawe.me">möchte&shy;gern&shy;geek</a></h1>
+
+
+            <nav class="nav">
+                <ul class="nav-list container">
+                    <li class="nav-item">                    <a class="pure-button language-button" data-lang="en" hreflang="en" href="https://blog.schawe.me/en/"><i class="fas fa-globe"></i> en</a>
+</li>
+                    <li class="nav-item">
+                        <a class="pure-button" href="https://blog.schawe.me/categories.html">Kategorien</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="pure-button" href="https://blog.schawe.me/tags.html">Tags</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="pure-button" href="https://blog.schawe.me/archives.html">Archiv</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="container">
+                        <a href="https://hendrik.schawe.me" title="Ich" class="sidebar-social-links" target="_blank" rel="noopener">
+                            <i class="fas fa-user sidebar-social-links"></i>
+                        </a>
+                        <a href="https://github.com/surt91" title="GitHub" class="sidebar-social-links" target="_blank" rel="noopener">
+                            <i class="fab fa-github sidebar-social-links"></i>
+                        </a>
+                        <a href="mailto:hendrik.schawe+blog@gmail.com" title="Email" class="sidebar-social-links" target="_blank" rel="noopener">
+                            <i class="fas fa-envelope sidebar-social-links"></i>
+                        </a>
+                        <a href="https://twitter.com/surt91" title="Twitter" class="sidebar-social-links" target="_blank" rel="noopener">
+                            <i class="fab fa-twitter sidebar-social-links"></i>
+                        </a>
+            </div>
+
+            <div class="container">
+                <form class="pure-form" action="https://blog.schawe.me/search.html">
+                    <fieldset>
+                        <input type="text" class="search-query" placeholder="Suche" name="q" id="search-input" aria-label="Suche">
+                    </fieldset>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="content pure-u-1 pure-u-lg-3-4">
+        <article class="post">
+        <header>
+            <h2 class="post-title">
+                <a href="https://blog.schawe.me/ising-modell-zur-bildentrauschung.html"> Ising Modell zur&nbsp;Bildentrauschung  </a>
+            </h2>
+
+            <div class="post-meta">
+
+                <address class="post-author">von <a href="https://blog.schawe.me/author/surt91.html">surt91</a></address>
+
+                <time class="post-time" datetime="2013-12-22T12:37:00+01:00">22.12.2013</time>
+
+                
+
+                <span class="category category-code">
+                    <a href="https://blog.schawe.me/categories.html#code-ref">Code</a>
+                </span>
+
+                <span class="tags-in-article">
+                        <span class="tag">
+                            <a href="https://blog.schawe.me/tags.html#bild-ref">Bild</a>
+                        </span>
+                        <span class="tag">
+                            <a href="https://blog.schawe.me/tags.html#github-ref">GitHub</a>
+                        </span>
+                        <span class="tag">
+                            <a href="https://blog.schawe.me/tags.html#physik-ref">Physik</a>
+                        </span>
+                        <span class="tag">
+                            <a href="https://blog.schawe.me/tags.html#python-ref">Python</a>
+                        </span>
+                </span>
+
+            </div>
+        </header>
+
+        <div class="post-content">
+            <p>Eines der bekanntesten Modelle der statistischen Physik ist das <a href="http://de.wikipedia.org/wiki/Ising-Modell">Ising-Modell</a>. Es besteht aus
+(klassischen) Spins auf einem Gitter im Wärmebad und soll magnetische
+Eigenschaften von Festkörpern modellieren. Es zeigt nämlich in 2D und 3D
+(und 4D &#8230; ) einen Phasenübergang zweiter Ordnung von &#8220;magnetisch&#8221; zu
+&#8220;nicht magnetisch&#8221;, so wie ferromagnetische Materialien, die oberhalb
+der Curie Temperatur nicht mehr ferromagnetisch&nbsp;sind.</p>
+<p>In einfachen Worten: Die Spins des Ising-Modells richten sich so aus
+wie ihre Nachbarn und die Temperatur bringt sie wieder&nbsp;durcheinander.</p>
+<p>Aber es wäre natürlich langweilig das Modell so zu benutzen, wie alle
+anderen auch. Deshalb stelle ich hier eine Anwendung aus
+<a href="http://scholar.google.de/scholar?q=bishop+pattern+recognition+and+machine+learning&amp;hl=de">Pattern Recgonition and Machine Learning</a>
+vor, die nichts mehr mit Magneten zu tun hat: Rauschunterdrückung in&nbsp;Bildern.</p>
+<p>Andererseits bin ich Physiker und darf deshalb nichts machen, was direkt
+nützlich wäre, also beschränke ich mich auf schwarz-weiße Bilder, die
+man direkt auf das &#8220;spin up&#8221;-&#8220;spin down&#8221; des Ising-Modells abbilden&nbsp;kann.</p>
+<p>Die Idee ist, das jeder Spin einem&nbsp;Pixel <span class="math">\(x_i\)</span> entspricht. Dann koppelt man
+die Spins des&nbsp;Ising-Modells <span class="math">\(x_i\)</span> an die&nbsp;Pixel <span class="math">\(y_i\)</span> des verrauschten Bildes
+über einen zusätzlichen&nbsp;Energie-Term
+</p>
+<div class="math">$$\mathcal{H} = - \beta \sum_{\left&lt; i,j \right&gt;} x_i x_j - \eta \sum_i x_i y_i.$$</div>
+<p>
+Dabei&nbsp;bedeutet <span class="math">\(\left&lt; i,j \right&gt;\)</span>, dass man über alle Nachbarn&nbsp;von <span class="math">\(i\)</span> summiert.</p>
+<p>Von diesem Modell kann man dann per <a href="https://blog.schawe.me/simulatedsort.html">Simulated Annealing</a>
+den Grundzustand suchen oder man macht es sich einfach equilibriert&nbsp;bei <span class="math">\(T=0\)</span>.</p>
+<p><img alt="Ising-Modell" class="invertable" src="/img/standaloneIsing.svg" width="100%"></p>
+<p>Das Schema dazu wurde bereits in
+<a href="https://blog.schawe.me/oberflachenkachelung-mit-tikz.html">diesem Post</a>
+gezeigt. Graue Knoten entsprechen den Pixeln des verrauschten&nbsp;Bilds <span class="math">\(y_i\)</span> und weiße
+Knoten den&nbsp;Ising-Spins <span class="math">\(x_i\)</span>, die am Ende als Pixel des entrauschten Bilds
+interpretiert&nbsp;werden.</p>
+<p>Genug der Theorie. Es wird Zeit für pixelige Bilder. Leider hatte ich
+kein verrauschtes Bild, also habe ich ein beliebiges Bild gemalt und 10%
+aller Pixel&nbsp;invertiert.</p>
+<p><img loading="lazy" alt="Vorher-Nachher Vergleich" class="invertable" height="400" src="/img/vorhernachher.png" width="800"/></p>
+<p>Links das verrauschte Bild und rechts das entrauschte. Ja, nicht
+perfekt. Und in dem zitierten Buch wird auf der gleichen Seite noch eine
+sehr viel bessere Methode angesprochen. Aber die hatte nichts mit dem
+Ising-Modell zu tun. Und man sieht ja auch eine Verbesserung.&nbsp;Oder?</p>
+<p>Nebenbei bemerkt, kann man das Ising-Modell auch als
+<a href="https://blog.schawe.me/conways-game-of-life.html">zellulären</a> <a href="https://blog.schawe.me/rule-90.html">Automaten</a> mit
+zufälligem Element betrachten, denn jeder Spin ist eine Zelle, die nur
+lokal von seinen Nachbarn und zufällig durch die Temperatur beeinflusst&nbsp;wird.</p>
+<p>Der Code ist als <a href="https://gist.github.com/surt91/7789753">Gist auf Github</a>.</p>
+        </div>
+    </article>
+
+
+    <footer class="article-end">
+        
+
+
+    <section class="related-articles">
+        <h2>Verwandte Beiträge</h2>
+        <ul class="list-posts">
+            <li>
+                <time datetime="2026-10-12T18:10:00+02:00">12.10.2026</time>
+                <a href="https://blog.schawe.me/sandsim.html">sandsim</a>
+            </li>
+            <li>
+                <time datetime="2017-05-13T17:36:00+02:00">13.05.2017</time>
+                <a href="https://blog.schawe.me/randomGraphs.html">A Graph a&nbsp;Day</a>
+            </li>
+            <li>
+                <time datetime="2012-05-15T23:04:00+02:00">15.05.2012</time>
+                <a href="https://blog.schawe.me/schmetterlingseffekt.html">Schmetterlingseffekt</a>
+            </li>
+        </ul>
+    </section>
+
+
+        <nav class="article-neighbors" aria-label="Weitere Beiträge">
+            <a class="neighbor-newer" rel="next" href="https://blog.schawe.me/double-pendulum.html">
+                <span class="neighbor-label">&larr;&nbsp;Neuer</span>
+                <span class="neighbor-title">Doppelpendel</span>
+            </a>
+            <a class="neighbor-older" rel="prev" href="https://blog.schawe.me/depth-first-search-und-labyrinthe.html">
+                <span class="neighbor-label">Älter&nbsp;&rarr;</span>
+                <span class="neighbor-title">Depth First Search und&nbsp;Labyrinthe</span>
+            </a>
+        </nav>
+    </footer>
+    </div>
+
+    <div id="last-update">
+        <time datetime="2026-12-25 09:03:33">09:03:33 25.12.2026</time>
+    </div>
+</div>
+
+    <script src="/theme/js/cthulhu.min.js" async></script>
+    <script src="/theme/js/unregister_service_worker.js" async></script>
+
+</body>
+</html>

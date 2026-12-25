@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Oberflächenkachelung mit TikZ · möchte­gern­geek</title>
+    <meta name="description" content="Man arbeitet an einem Seminarvortrag und will ein Modell auf einem periodischen Gitter erklären. Natürlich kann man sich nicht entscheiden, wie viele Elementarzellen man darstellen möchte. Außerdem ist es einem zuwider mehrere Elementarzellen per Hand zu schreiben. Wer kennt das nicht? Glücklicherweise gibt es eine Lösung. Weil man alle seine …">
+
+    <meta name="author" content="surt91">
+    <meta name="copyright" content="surt91">
+
+    <meta name="theme-color" content="#3d4f5d">
+
+    <link rel="manifest" href="/manifest.json">
+
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+
+<!-- Add to home screen for Safari on iOS-->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="möchtegerngeek">
+<link rel="apple-touch-icon" href="/extra/icons/icon-152x152.png">
+
+<!-- Add to home screen for Windows-->
+<meta name="msapplication-TileImage" content="/extra/icons/icon-152x152.png">
+<meta name="msapplication-TileColor" content="#b0cadb">
+    <meta property="og:site_name" content="möchte­gern­geek">
+
+    <meta name="keywords" content="LaTeX, TikZ, Bild, Code, Code">
+
+        <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary">
+
+    <meta name="twitter:title" content="Oberflächenkachelung mit TikZ">
+    <meta name="twitter:description" content="Man arbeitet an einem Seminarvortrag und will ein Modell auf einem periodischen Gitter erklären. Natürlich kann man sich nicht entscheiden, wie viele Elementarzellen man darstellen möchte. Außerdem ist es einem zuwider mehrere Elementarzellen per Hand zu schreiben. Wer kennt das nicht? Glücklicherweise gibt es eine Lösung. Weil man alle seine …">
+    <meta property="og:title" content="Oberflächenkachelung mit TikZ">
+    <meta property="og:description" content="Man arbeitet an einem Seminarvortrag und will ein Modell auf einem periodischen Gitter erklären. Natürlich kann man sich nicht entscheiden, wie viele Elementarzellen man darstellen möchte. Außerdem ist es einem zuwider mehrere Elementarzellen per Hand zu schreiben. Wer kennt das nicht? Glücklicherweise gibt es eine Lösung. Weil man alle seine …">
+
+    <meta property="og:url" content="https://blog.schawe.me/oberflachenkachelung-mit-tikz.html">
+
+    <meta property="article:author" content="surt91">
+        <meta property="article:published_time" content="2013-12-08T12:37:00+01:00">
+
+            <meta property="og:image" content="https://blog.schawe.me/img/logo.png">
+            <meta name="twitter:image" content="https://blog.schawe.me/img/logo.png">
+
+
+
+        <link rel="stylesheet" type="text/css" href="/theme/css/main.css">
+        <link rel="stylesheet" type="text/css" href="/theme/css/blog.css">
+
+
+        <!-- Preload the other fonts early -->
+        <link rel="prefetch" href="/theme/woff2/Merriweather-12ptRegular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/FiraSans-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/FiraSans-Bold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/Merriweather-12ptItalic.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/firacode-regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/firacode-bold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+
+
+        <link href="https://blog.schawe.me/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="möchte­gern­geek - Full Atom Feed">
+
+</head>
+<body>
+
+<div id="layout" class="pure-g">
+    <div class="sidebar pure-u-1 pure-u-lg-1-4">
+        <div class="header">
+            <h1 class="brand-title"><a href="https://blog.schawe.me">möchte&shy;gern&shy;geek</a></h1>
+
+
+            <nav class="nav">
+                <ul class="nav-list container">
+                    <li class="nav-item">                    <a class="pure-button language-button" data-lang="en" hreflang="en" href="https://blog.schawe.me/en/"><i class="fas fa-globe"></i> en</a>
+</li>
+                    <li class="nav-item">
+                        <a class="pure-button" href="https://blog.schawe.me/categories.html">Kategorien</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="pure-button" href="https://blog.schawe.me/tags.html">Tags</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="pure-button" href="https://blog.schawe.me/archives.html">Archiv</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="container">
+                        <a href="https://hendrik.schawe.me" title="Ich" class="sidebar-social-links" target="_blank" rel="noopener">
+                            <i class="fas fa-user sidebar-social-links"></i>
+                        </a>
+                        <a href="https://github.com/surt91" title="GitHub" class="sidebar-social-links" target="_blank" rel="noopener">
+                            <i class="fab fa-github sidebar-social-links"></i>
+                        </a>
+                        <a href="mailto:hendrik.schawe+blog@gmail.com" title="Email" class="sidebar-social-links" target="_blank" rel="noopener">
+                            <i class="fas fa-envelope sidebar-social-links"></i>
+                        </a>
+                        <a href="https://twitter.com/surt91" title="Twitter" class="sidebar-social-links" target="_blank" rel="noopener">
+                            <i class="fab fa-twitter sidebar-social-links"></i>
+                        </a>
+            </div>
+
+            <div class="container">
+                <form class="pure-form" action="https://blog.schawe.me/search.html">
+                    <fieldset>
+                        <input type="text" class="search-query" placeholder="Suche" name="q" id="search-input" aria-label="Suche">
+                    </fieldset>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="content pure-u-1 pure-u-lg-3-4">
+        <article class="post">
+        <header>
+            <h2 class="post-title">
+                <a href="https://blog.schawe.me/oberflachenkachelung-mit-tikz.html"> Oberflächenkachelung mit&nbsp;TikZ  </a>
+            </h2>
+
+            <div class="post-meta">
+
+                <address class="post-author">von <a href="https://blog.schawe.me/author/surt91.html">surt91</a></address>
+
+                <time class="post-time" datetime="2013-12-08T12:37:00+01:00">08.12.2013</time>
+
+                
+
+                <span class="category category-code">
+                    <a href="https://blog.schawe.me/categories.html#code-ref">Code</a>
+                </span>
+
+                <span class="tags-in-article">
+                        <span class="tag">
+                            <a href="https://blog.schawe.me/tags.html#bild-ref">Bild</a>
+                        </span>
+                        <span class="tag">
+                            <a href="https://blog.schawe.me/tags.html#code-ref">Code</a>
+                        </span>
+                        <span class="tag">
+                            <a href="https://blog.schawe.me/tags.html#latex-ref">LaTeX</a>
+                        </span>
+                        <span class="tag">
+                            <a href="https://blog.schawe.me/tags.html#tikz-ref">TikZ</a>
+                        </span>
+                </span>
+
+            </div>
+        </header>
+
+        <div class="post-content">
+            <p>Man arbeitet an einem Seminarvortrag und will ein Modell auf einem
+periodischen Gitter erklären. Natürlich kann man sich nicht entscheiden,
+wie viele <a href="http://de.wikipedia.org/wiki/Elementarzelle">Elementarzellen</a>
+man darstellen möchte. Außerdem ist es einem zuwider mehrere
+Elementarzellen per Hand zu&nbsp;schreiben.</p>
+<p>Wer kennt das&nbsp;nicht?</p>
+<p>Glücklicherweise gibt es eine Lösung. Weil man alle seine Aufzeichnungen
+sowieso in LaTeX setzt, benutzt
+man <a href="http://www.texample.net/tikz/examples/">TikZ</a>, bastelt eine
+Elementarzelle und kachelt sie über die Ebene, bis man das Gefühl hat,
+dass es genau passend für die Präsentation ist.
+Als Bonus kann man noch mit den Parametern spielen, um einen möglichst
+überzeugenden pseudo 3D-Effekt zu&nbsp;erzielen.</p>
+<div class="highlight"><pre><span></span><code><span class="k">\documentclass</span><span class="nb">{</span>standalone<span class="nb">}</span>
+
+<span class="k">\usepackage</span><span class="nb">{</span>tikz<span class="nb">}</span>
+
+<span class="k">\begin</span><span class="nb">{</span>document<span class="nb">}</span>
+    <span class="k">\begin</span><span class="nb">{</span>tikzpicture<span class="nb">}</span>
+        <span class="k">\newcommand*</span><span class="nb">{</span><span class="k">\shear</span><span class="nb">}{</span>0.2<span class="nb">}</span>
+        <span class="k">\newcommand*</span><span class="nb">{</span><span class="k">\height</span><span class="nb">}{</span>1.0<span class="nb">}</span>
+        <span class="k">\newcommand*</span><span class="nb">{</span><span class="k">\radius</span><span class="nb">}{</span>0.1<span class="nb">}</span>
+        <span class="k">\newcommand*</span><span class="nb">{</span><span class="k">\xspacing</span><span class="nb">}{</span>1<span class="nb">}</span>
+        <span class="k">\newcommand*</span><span class="nb">{</span><span class="k">\yspacing</span><span class="nb">}{</span>0.5<span class="nb">}</span>
+
+        <span class="c">% two-dimensional lattice, with three dimensional basis</span>
+        <span class="c">% decreasing counter, otherwise there will be lines through the circles</span>
+        <span class="k">\foreach</span> <span class="k">\x</span> in <span class="nb">{</span>4,...,0<span class="nb">}{</span>
+            <span class="k">\foreach</span> <span class="k">\y</span>/<span class="k">\dx</span> in <span class="nb">{</span>3,...,0<span class="nb">}{</span>
+                <span class="c">% primitive vectors</span>
+                <span class="k">\draw</span> (<span class="k">\x</span>+<span class="k">\y*\shear</span>-<span class="k">\xspacing</span>/2 , <span class="k">\y*\yspacing</span>            )
+                    -- (<span class="k">\x</span>+<span class="k">\y*\shear</span>+<span class="k">\xspacing</span>/2, <span class="k">\y*\yspacing</span>            );
+                <span class="k">\draw</span> (<span class="k">\x</span>+<span class="k">\y*\shear</span>-<span class="k">\shear</span>/2    , <span class="k">\y*\yspacing</span>-<span class="k">\yspacing</span>/2)
+                    -- (<span class="k">\x</span>+<span class="k">\y*\shear</span>+<span class="k">\shear</span>/2   , <span class="k">\y*\yspacing</span>+<span class="k">\yspacing</span>/2);
+                <span class="k">\draw</span> (<span class="k">\x</span>+<span class="k">\y*\shear</span>             , <span class="k">\y*\yspacing</span>            )
+                    -- (<span class="k">\x</span>+<span class="k">\y*\shear</span>            , <span class="k">\y*\yspacing</span>+<span class="k">\height</span>    );
+
+                <span class="c">% base</span>
+                <span class="k">\fill</span><span class="na">[white]</span> (<span class="k">\x</span>+<span class="k">\y*\shear</span>, <span class="k">\y*\yspacing</span>        ) circle(<span class="k">\radius</span>);
+                <span class="k">\draw</span>        (<span class="k">\x</span>+<span class="k">\y*\shear</span>, <span class="k">\y*\yspacing</span>        ) circle(<span class="k">\radius</span>);
+
+                <span class="k">\fill</span><span class="na">[gray]</span>  (<span class="k">\x</span>+<span class="k">\y*\shear</span>, <span class="k">\y*\yspacing</span>+<span class="k">\height</span>) circle(<span class="k">\radius</span>);
+                <span class="k">\draw</span>        (<span class="k">\x</span>+<span class="k">\y*\shear</span>, <span class="k">\y*\yspacing</span>+<span class="k">\height</span>) circle(<span class="k">\radius</span>);
+            <span class="nb">}</span>
+        <span class="nb">}</span>
+    <span class="k">\end</span><span class="nb">{</span>tikzpicture<span class="nb">}</span>
+<span class="k">\end</span><span class="nb">{</span>document<span class="nb">}</span>
+</code></pre></div>
+
+<p><img alt="Isingmodell mit Kopplung" class="invertable" src="/img/standaloneIsing.svg" width="100%"></p>
+<p>Und damit wäre wiedereinmal die Vorliebe dieses Blogs für <a href="https://blog.schawe.me/conways-game-of-life.html">schwarz-weiße
+Bilder</a>,
+die entweder <a href="https://blog.schawe.me/drafts/proximity-graphs.html">Linien und Kreise</a>
+oder <a href="https://blog.schawe.me/seltsamer-attraktor.html">zu große</a>
+<a href="https://blog.schawe.me/rule-90.html">Pixel</a>
+enthalten,&nbsp;bestätigt.</p>
+        </div>
+    </article>
+
+
+    <footer class="article-end">
+        
+
+
+    <section class="related-articles">
+        <h2>Verwandte Beiträge</h2>
+        <ul class="list-posts">
+            <li>
+                <time datetime="2016-11-02T15:41:00+01:00">02.11.2016</time>
+                <a href="https://blog.schawe.me/make.html">make</a>
+            </li>
+            <li>
+                <time datetime="2022-10-03T15:18:00+02:00">03.10.2022</time>
+                <a href="https://blog.schawe.me/analog-digital-analoges-thermometer.html">Analog-Digital-Analoges&nbsp;Thermometer</a>
+            </li>
+            <li>
+                <time datetime="2021-06-21T19:45:00+02:00">21.06.2021</time>
+                <a href="https://blog.schawe.me/fira.html">Fira&nbsp;Code</a>
+            </li>
+        </ul>
+    </section>
+
+
+        <nav class="article-neighbors" aria-label="Weitere Beiträge">
+            <a class="neighbor-newer" rel="next" href="https://blog.schawe.me/depth-first-search-und-labyrinthe.html">
+                <span class="neighbor-label">&larr;&nbsp;Neuer</span>
+                <span class="neighbor-title">Depth First Search und&nbsp;Labyrinthe</span>
+            </a>
+            <a class="neighbor-older" rel="prev" href="https://blog.schawe.me/rule-90.html">
+                <span class="neighbor-label">Älter&nbsp;&rarr;</span>
+                <span class="neighbor-title">Rule&nbsp;90</span>
+            </a>
+        </nav>
+    </footer>
+    </div>
+
+    <div id="last-update">
+        <time datetime="2026-12-25 09:03:33">09:03:33 25.12.2026</time>
+    </div>
+</div>
+
+    <script src="/theme/js/cthulhu.min.js" async></script>
+    <script src="/theme/js/unregister_service_worker.js" async></script>
+
+</body>
+</html>

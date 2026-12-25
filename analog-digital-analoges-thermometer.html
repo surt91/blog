@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analog-Digital-Analoges Thermometer · möchte­gern­geek</title>
+    <meta name="description" content="Ich habe mir ein analoges Voltmeter zugelegt und möchte es als Thermometer benutzen. Da der Widerstand von Metallen mit der Temperatur steigt, kann man Temperatur relativ gut messen, indem man einen kalibrierten Widerstand misst. Daher kann man theoretisch mit einem Multimeter auch die Temperatur messen. (In der Praxis wird dies …">
+
+    <meta name="author" content="surt91">
+    <meta name="copyright" content="surt91">
+
+    <meta name="theme-color" content="#3d4f5d">
+
+    <link rel="manifest" href="/manifest.json">
+
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+
+<!-- Add to home screen for Safari on iOS-->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="möchtegerngeek">
+<link rel="apple-touch-icon" href="/extra/icons/icon-152x152.png">
+
+<!-- Add to home screen for Windows-->
+<meta name="msapplication-TileImage" content="/extra/icons/icon-152x152.png">
+<meta name="msapplication-TileColor" content="#b0cadb">
+    <meta property="og:site_name" content="möchte­gern­geek">
+
+    <meta name="keywords" content="C, Code, Bild, Microcontroller, Tech">
+
+        <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <meta name="twitter:title" content="Analog-Digital-Analoges Thermometer">
+    <meta name="twitter:description" content="Ich habe mir ein analoges Voltmeter zugelegt und möchte es als Thermometer benutzen. Da der Widerstand von Metallen mit der Temperatur steigt, kann man Temperatur relativ gut messen, indem man einen kalibrierten Widerstand misst. Daher kann man theoretisch mit einem Multimeter auch die Temperatur messen. (In der Praxis wird dies …">
+    <meta property="og:title" content="Analog-Digital-Analoges Thermometer">
+    <meta property="og:description" content="Ich habe mir ein analoges Voltmeter zugelegt und möchte es als Thermometer benutzen. Da der Widerstand von Metallen mit der Temperatur steigt, kann man Temperatur relativ gut messen, indem man einen kalibrierten Widerstand misst. Daher kann man theoretisch mit einem Multimeter auch die Temperatur messen. (In der Praxis wird dies …">
+
+    <meta property="og:url" content="https://blog.schawe.me/analog-digital-analoges-thermometer.html">
+
+    <meta property="article:author" content="surt91">
+        <meta property="article:published_time" content="2022-10-03T15:18:00+02:00">
+
+        <meta property="og:image" content="https://blog.schawe.me/img/analogue_temperature1200.webp">
+        <meta name="twitter:image" content="https://blog.schawe.me/img/analogue_temperature1200.webp">
+
+
+
+        <link rel="stylesheet" type="text/css" href="/theme/css/main.css">
+        <link rel="stylesheet" type="text/css" href="/theme/css/blog.css">
+
+        <script src="/theme/js/mathjax-config.js" async></script>
+
+        <!-- Preload the other fonts early -->
+        <link rel="prefetch" href="/theme/woff2/Merriweather-12ptRegular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/FiraSans-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/FiraSans-Bold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/Merriweather-12ptItalic.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/firacode-regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="prefetch" href="/theme/woff2/firacode-bold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+
+
+        <link href="https://blog.schawe.me/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="möchte­gern­geek - Full Atom Feed">
+
+</head>
+<body>
+
+<div id="layout" class="pure-g">
+    <div class="sidebar pure-u-1 pure-u-lg-1-4">
+        <div class="header">
+            <h1 class="brand-title"><a href="https://blog.schawe.me">möchte&shy;gern&shy;geek</a></h1>
+
+
+            <nav class="nav">
+                <ul class="nav-list container">
+                    <li class="nav-item">                    <a class="pure-button language-button" data-lang="en" hreflang="en" href="https://blog.schawe.me/en/"><i class="fas fa-globe"></i> en</a>
+</li>
+                    <li class="nav-item">
+                        <a class="pure-button" href="https://blog.schawe.me/categories.html">Kategorien</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="pure-button" href="https://blog.schawe.me/tags.html">Tags</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="pure-button" href="https://blog.schawe.me/archives.html">Archiv</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="container">
+                        <a href="https://hendrik.schawe.me" title="Ich" class="sidebar-social-links" target="_blank" rel="noopener">
+                            <i class="fas fa-user sidebar-social-links"></i>
+                        </a>
+                        <a href="https://github.com/surt91" title="GitHub" class="sidebar-social-links" target="_blank" rel="noopener">
+                            <i class="fab fa-github sidebar-social-links"></i>
+                        </a>
+                        <a href="mailto:hendrik.schawe+blog@gmail.com" title="Email" class="sidebar-social-links" target="_blank" rel="noopener">
+                            <i class="fas fa-envelope sidebar-social-links"></i>
+                        </a>
+                        <a href="https://twitter.com/surt91" title="Twitter" class="sidebar-social-links" target="_blank" rel="noopener">
+                            <i class="fab fa-twitter sidebar-social-links"></i>
+                        </a>
+            </div>
+
+            <div class="container">
+                <form class="pure-form" action="https://blog.schawe.me/search.html">
+                    <fieldset>
+                        <input type="text" class="search-query" placeholder="Suche" name="q" id="search-input" aria-label="Suche">
+                    </fieldset>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="content pure-u-1 pure-u-lg-3-4">
+        <article class="post">
+        <header>
+            <h2 class="post-title">
+                <a href="https://blog.schawe.me/analog-digital-analoges-thermometer.html"> Analog-Digital-Analoges&nbsp;Thermometer  </a>
+            </h2>
+
+            <div class="post-meta">
+
+                <address class="post-author">von <a href="https://blog.schawe.me/author/surt91.html">surt91</a></address>
+
+                <time class="post-time" datetime="2022-10-03T15:18:00+02:00">03.10.2022</time>
+
+                
+
+                <span class="category category-tech">
+                    <a href="https://blog.schawe.me/categories.html#tech-ref">Tech</a>
+                </span>
+
+                <span class="tags-in-article">
+                        <span class="tag">
+                            <a href="https://blog.schawe.me/tags.html#bild-ref">Bild</a>
+                        </span>
+                        <span class="tag">
+                            <a href="https://blog.schawe.me/tags.html#c-ref">C</a>
+                        </span>
+                        <span class="tag">
+                            <a href="https://blog.schawe.me/tags.html#code-ref">Code</a>
+                        </span>
+                        <span class="tag">
+                            <a href="https://blog.schawe.me/tags.html#microcontroller-ref">Microcontroller</a>
+                        </span>
+                </span>
+
+            </div>
+        </header>
+
+        <div class="post-content">
+            <p>Ich habe mir ein analoges Voltmeter zugelegt und möchte es als Thermometer&nbsp;benutzen.</p>
+<p>Da der Widerstand von Metallen mit der Temperatur steigt, kann man Temperatur relativ gut messen, indem man
+einen <a href="https://de.wikipedia.org/wiki/Platin-Messwiderstand">kalibrierten Widerstand</a> misst.
+Daher kann man theoretisch mit einem Multimeter auch die Temperatur messen. (In der Praxis wird dies
+bei Multimetern allerdings in der Regel mithilfe eines <a href="https://de.wikipedia.org/wiki/Thermoelement#Seebeck-Effekt">anderen Effektes</a>&nbsp;erledigt.)</p>
+<p>Da ich mir aber keine Gedanken darüber machen möchte, wie ich eine Schaltung aussehen müsste,&nbsp;um <span class="math">\(15°\mathrm{C}\)</span>
+in <span class="math">\(1.5 \mathrm{V}\)</span> umzusetzen (vielleicht würde eine <a href="https://de.wikipedia.org/wiki/Br%C3%BCckenschaltung">Brückenschaltung</a>
+funktionieren?), wähle ich den einfachen Weg mit einer Reihe integrierter Schaltkreise und einem&nbsp;Microcontroller.</p>
+<p><img alt="Schaltplan meines Analog-Digital-Analog-Thermometers" height="335" src="/img/analogue_temperature_circuit.svg" width="463"/></p>
+<p>Hier ist ein günstiger <span class="caps">DS18B20</span> Temperatursensor, der von einem <span class="caps">ESP8266</span> ausgelesen wird. Dieser steuert dann einen
+<span class="caps">MCP4725</span> Digital-Analog-Wandler so an, dass er eine Spannung ausgibt, deren Wert in Volt ein Zehntel der gemessenen
+Temperatur ist. Diese Spannung wird dann von meinem alten Voltmeter gemessen und angezeigt. Hier ist es also&nbsp;gerade <span class="math">\(24°\mathrm{C}\)</span>.</p>
+<p><a href="/img/analogue_temperature.webp"><img loading="lazy" alt="Foto meines Analog-Digital-Analog-Thermometers" height="1200" src="/img/analogue_temperature1200.webp" width="1200"/></a></p>
+<p>Hier ist übrigens der simple Code, der beispielsweise mit der Arduino <span class="caps">IDE</span> auf einen <span class="caps">ESP8266</span> geflasht werden&nbsp;kann:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;Wire.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;Adafruit_MCP4725.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;OneWire.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;DallasTemperature.h&gt;</span>
+
+<span class="cp">#define ONE_WIRE_BUS D4</span>
+<span class="cp">#define MCP4725In A0</span>
+
+<span class="n">Adafruit_MCP4725</span><span class="w"> </span><span class="n">MCP4725</span><span class="p">;</span>
+
+<span class="n">OneWire</span><span class="w"> </span><span class="nf">oneWire</span><span class="p">(</span><span class="n">ONE_WIRE_BUS</span><span class="p">);</span>
+<span class="n">DallasTemperature</span><span class="w"> </span><span class="nf">DS18B20</span><span class="p">(</span><span class="o">&amp;</span><span class="n">oneWire</span><span class="p">);</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">9600</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">DS18B20</span><span class="p">.</span><span class="n">begin</span><span class="p">();</span>
+<span class="w">    </span><span class="c1">// 0x60 is the I2C address of my MCP4725A0</span>
+<span class="w">    </span><span class="n">MCP4725</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mh">0x60</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">float</span><span class="w"> </span><span class="nf">getTemperature</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">temp</span><span class="p">;</span>
+<span class="w">    </span><span class="k">do</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="n">DS18B20</span><span class="p">.</span><span class="n">requestTemperatures</span><span class="p">();</span>
+<span class="w">      </span><span class="n">temp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DS18B20</span><span class="p">.</span><span class="n">getTempCByIndex</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+<span class="w">      </span><span class="n">delay</span><span class="p">(</span><span class="mi">100</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">temp</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">85.0</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">temp</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="p">(</span><span class="mf">-127.0</span><span class="p">));</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">temp</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setVoltage</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">value</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">voltageOut</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">value</span><span class="o">*</span><span class="mi">4096</span><span class="o">/</span><span class="mf">3.3</span><span class="p">;</span>
+<span class="w">    </span><span class="n">MCP4725</span><span class="p">.</span><span class="n">setVoltage</span><span class="p">(</span><span class="n">voltageOut</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">);</span>
+
+<span class="w">    </span><span class="c1">// read it for testing and maybe calibrating</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">adcInput</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">analogRead</span><span class="p">(</span><span class="n">MCP4725In</span><span class="p">);</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">voltageIn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">adcInput</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">3.3</span><span class="w"> </span><span class="p">)</span><span class="o">/</span><span class="w"> </span><span class="mf">1024.0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">&quot;Expected Voltage: &quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">value</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">&quot;Measured Voltage: &quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">voltageIn</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">temperature</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">getTemperature</span><span class="p">();</span>
+<span class="w">    </span><span class="n">setVoltage</span><span class="p">(</span><span class="n">temperature</span><span class="p">);</span>
+
+<span class="w">    </span><span class="c1">// send temperature to the serial console</span>
+<span class="w">    </span><span class="n">dtostrf</span><span class="p">(</span><span class="n">temperature</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">temperatureString</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">temperatureString</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="mf">1e3</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+        </div>
+    </article>
+
+
+    <footer class="article-end">
+        
+
+
+    <section class="related-articles">
+        <h2>Verwandte Beiträge</h2>
+        <ul class="list-posts">
+            <li>
+                <time datetime="2011-04-05T11:22:00+02:00">05.04.2011</time>
+                <a href="https://blog.schawe.me/come-to-the-dark-side-our-theme-song-is-better.html">Come to the dark side, our theme song is&nbsp;better</a>
+            </li>
+            <li>
+                <time datetime="2017-12-10T15:57:00+01:00">10.12.2017</time>
+                <a href="https://blog.schawe.me/pebble-rules.html">Pebble&nbsp;Rules</a>
+            </li>
+            <li>
+                <time datetime="2016-09-17T15:41:00+02:00">17.09.2016</time>
+                <a href="https://blog.schawe.me/tspview.html">TSPview</a>
+            </li>
+        </ul>
+    </section>
+
+
+        <nav class="article-neighbors" aria-label="Weitere Beiträge">
+            <a class="neighbor-newer" rel="next" href="https://blog.schawe.me/kunstliche-kunst.html">
+                <span class="neighbor-label">&larr;&nbsp;Neuer</span>
+                <span class="neighbor-title">Künstliche&nbsp;Kunst</span>
+            </a>
+            <a class="neighbor-older" rel="prev" href="https://blog.schawe.me/heimkinoautomatisierung.html">
+                <span class="neighbor-label">Älter&nbsp;&rarr;</span>
+                <span class="neighbor-title">Heimkinoautomatisierung</span>
+            </a>
+        </nav>
+    </footer>
+    </div>
+
+    <div id="last-update">
+        <time datetime="2026-12-25 09:03:33">09:03:33 25.12.2026</time>
+    </div>
+</div>
+
+    <script src="/theme/js/cthulhu.min.js" async></script>
+    <script src="/theme/js/unregister_service_worker.js" async></script>
+
+</body>
+</html>
